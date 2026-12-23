@@ -4,3 +4,6 @@
 # Python replay cache
 __pycache__/
 *.py[cod]
+
+# crust/demo.py download
+.crust-demo/
