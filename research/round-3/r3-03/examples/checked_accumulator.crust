@@ -1,0 +1,34 @@
+// R3-03 synthetic corpus, example 3: windowed arithmetic accumulator.
+// Offline harmless arithmetic fixture for compiler artifact reproducibility checks.
+program r3_checked_accumulator;
+
+account Accumulator {
+    total: u64,
+    samples: u64,
+    cap: u64,
+
+    always total <= cap;
+}
+
+instruction create_acc(a: new Accumulator, cap: u64) {
+    require cap > 0;
+    a.total = 0;
+    a.samples = 0;
+    a.cap = cap;
+}
+
+instruction record_sample(a: mut Accumulator, x: u64) {
+    require x <= a.cap - a.total;
+    require a.samples < 1000000;
+    a.total = a.total + x;
+    a.samples = a.samples + 1;
+    ensure a.total == old(a.total) + x;
+    ensure a.samples == old(a.samples) + 1;
+}
+
+instruction clear_acc(a: mut Accumulator) {
+    a.total = 0;
+    a.samples = 0;
+    ensure a.total == 0;
+    ensure a.cap == old(a.cap);
+}

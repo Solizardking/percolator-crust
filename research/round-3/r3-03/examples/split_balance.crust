@@ -1,0 +1,36 @@
+// R3-03 synthetic corpus, example 2: checked two-bucket arithmetic conservation.
+// Offline harmless arithmetic fixture for compiler artifact reproducibility checks.
+program r3_split_balance;
+
+account Bucket {
+    free_units: u64,
+    locked_units: u64,
+    total_units: u64,
+
+    always free_units <= total_units;
+    always locked_units == total_units - free_units;
+}
+
+instruction init_bucket(b: new Bucket, initial_total: u64) {
+    b.free_units = initial_total;
+    b.locked_units = 0;
+    b.total_units = initial_total;
+    ensure b.free_units == initial_total;
+    ensure b.locked_units == 0;
+}
+
+instruction lock_units(b: mut Bucket, amount: u64) {
+    require amount > 0;
+    require amount <= b.free_units;
+    b.free_units = b.free_units - amount;
+    b.locked_units = b.locked_units + amount;
+    ensure b.total_units == old(b.total_units);
+}
+
+instruction unlock_units(b: mut Bucket, amount: u64) {
+    require amount > 0;
+    require amount <= b.locked_units;
+    b.locked_units = b.locked_units - amount;
+    b.free_units = b.free_units + amount;
+    ensure b.total_units == old(b.total_units);
+}
