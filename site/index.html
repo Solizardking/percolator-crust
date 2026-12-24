@@ -62,7 +62,11 @@ python3 crust/evidence_check.py</pre>
 <p>A separate Crust model predicted each result, then the compiled reference programs ran in a local Solana VM: 5,037 instruction runs. We also changed 11 rules on purpose, and the replay caught all 11. Some recorded payouts, in the token’s smallest unit:</p>
 <table><tr><th>Scenario</th><th>Recorded payout</th></tr><tr><td>Ordinary request and settlement</td><td>2,000</td></tr><tr><td>Value rises while queued</td><td>2,000</td></tr><tr><td>Value falls while queued</td><td>1,000</td></tr><tr><td>Empty vault at settlement</td><td>0</td></tr><tr><td>Rounded payout</td><td>1,600</td></tr><tr><td>Full exit example</td><td>8,000</td></tr></table>
 <p>These are synthetic examples, not a quote or a withdrawal service.</p>
-<div class="links"><a href="https://github.com/Solizardking/percolator-crust/blob/5ae9c67bde36d4a1f3bb06a83fc2b1a90a51a90b/crust/lifecycle-replay-receipt.json">Pinned replay receipt</a><a href="https://github.com/Solizardking/percolator-crust/actions/runs/51136815686">CI run</a><a href="https://github.com/Solizardking/percolator-crust/tree/crust/crust">Research repository</a></div></section>
+<div class="links"><a href="https://github.com/Solizardking/percolator-crust/blob/5ae9c67bde36d4a1f3bb06a83fc2b1a90a51a90b/crust/lifecycle-replay-receipt.json">Pinned replay receipt</a><a href="https://github.com/Solizardking/percolator-crust/actions/runs/51258115823">CI run</a><a href="https://github.com/Solizardking/percolator-crust/actions/runs/51136815686">First run, built from source</a><a href="https://github.com/Solizardking/percolator-crust/tree/crust/crust">Research repository</a><a href="https://github.com/aeyakovenko/percolator-antt/pull/9">Upstream draft PR #9</a></div></section>
+
+<section><h2>Run it yourself</h2><p>Requires git and Python 3.10+. The first run downloads the pinned Crust compiler. No wallet or funds are needed.</p><pre>git clone -b demo https://github.com/Solizardking/percolator-crust
+cd percolator-crust
+python3 crust/demo.py</pre><p>The Crust language, compiler and prover are open source under Apache License 2.0.</p></section>
 
 <section><h2>What is still open</h2><ul>
 <li>Vaults with open positions, Token-2022, vault creation and vault deposits are not covered.</li>
@@ -70,4 +74,4 @@ python3 crust/evidence_check.py</pre>
 <li>In two cases, Crust and the compiled programs refuse with different error codes.</li>
 <li>How a vault values its positions is an input here, not something we model.</li>
 <li>There has been no audit or security review, and nothing was deployed.</li></ul></section>
-<footer>Independent Crust research. Not an official Percolator product, and not endorsed by its authors. This page has no wallet, transactions or trading. <a href="https://crust.trade">crust.trade</a></footer></main></body></html>
+<footer>Research page by <a href="https://github.com/Solizardking">@solizardking</a>. Independent Crust research. Not an official Percolator product, and not endorsed by its authors. This page has no wallet, transactions or trading. <a href="https://crust.trade">crust.trade</a></footer></main></body></html>
