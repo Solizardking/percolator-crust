@@ -1,0 +1,487 @@
+{
+  "canonical_artifacts": {
+    "default": {
+      "checked_accumulator": {
+        "bytes_status": "proved",
+        "elf_bytes": 1272,
+        "elf_sha256": "9e7b691fea6b044380e25570c97dd4e3c0b69c5341cec59508c5d5efb8ee42e9",
+        "idl_bytes": 2097,
+        "idl_lf_sha256": "8b1780cc50eace021ecabc013ae06c8d895558119980cb9cb3fcb749e49636cf",
+        "optimize": false,
+        "program": "r3_checked_accumulator",
+        "proof_verdict_core_sha256": "3814798f4691169ba3465e97eb521e03eb1d1fac35054a495fb2d62c1dc87bc0",
+        "rules": [
+          {
+            "instruction": "create_acc",
+            "line": 10,
+            "rule": "always total <= cap (a: Accumulator)",
+            "status": "proved"
+          },
+          {
+            "instruction": "record_sample",
+            "line": 25,
+            "rule": "ensure a.total == old(a.total) + x",
+            "status": "proved"
+          },
+          {
+            "instruction": "record_sample",
+            "line": 26,
+            "rule": "ensure a.samples == old(a.samples) + 1",
+            "status": "proved"
+          },
+          {
+            "instruction": "record_sample",
+            "line": 10,
+            "rule": "always total <= cap (a: Accumulator)",
+            "status": "proved"
+          },
+          {
+            "instruction": "clear_acc",
+            "line": 32,
+            "rule": "ensure a.total == 0",
+            "status": "proved"
+          },
+          {
+            "instruction": "clear_acc",
+            "line": 33,
+            "rule": "ensure a.cap == old(a.cap)",
+            "status": "proved"
+          },
+          {
+            "instruction": "clear_acc",
+            "line": 10,
+            "rule": "always total <= cap (a: Accumulator)",
+            "status": "proved"
+          }
+        ],
+        "rules_proved": 7,
+        "rules_total": 7,
+        "source_sha256": "e851c1b5291d0fe7357b3e3039d7c76295ea563c18047a33d3c05cbc2cb3cf9c",
+        "status": "proved"
+      },
+      "checked_counter": {
+        "bytes_status": "proved",
+        "elf_bytes": 1488,
+        "elf_sha256": "1fe75e725455af90885a6dab3c33d9d4f0dc170de35bba9f8a58363b422c4718",
+        "idl_bytes": 2594,
+        "idl_lf_sha256": "53b64c978fd3897c312dd3a4aaecf7d70108c2c88330c4670d54ee570a8e629a",
+        "optimize": false,
+        "program": "r3_checked_counter",
+        "proof_verdict_core_sha256": "023b78d1e8160875d00693820a0685ab66e6ad667e952ba9a0f8fd8f98bd8826",
+        "rules": [
+          {
+            "instruction": "init",
+            "line": 18,
+            "rule": "ensure c.value == 0",
+            "status": "proved"
+          },
+          {
+            "instruction": "init",
+            "line": 19,
+            "rule": "ensure c.ceiling == ceiling",
+            "status": "proved"
+          },
+          {
+            "instruction": "init",
+            "line": 10,
+            "rule": "always value <= ceiling (c: Counter)",
+            "status": "proved"
+          },
+          {
+            "instruction": "add_step",
+            "line": 28,
+            "rule": "ensure c.value == old(c.value) + delta",
+            "status": "proved"
+          },
+          {
+            "instruction": "add_step",
+            "line": 29,
+            "rule": "ensure c.ceiling == old(c.ceiling)",
+            "status": "proved"
+          },
+          {
+            "instruction": "add_step",
+            "line": 10,
+            "rule": "always value <= ceiling (c: Counter)",
+            "status": "proved"
+          },
+          {
+            "instruction": "sub_step",
+            "line": 38,
+            "rule": "ensure old(c.value) - c.value == delta",
+            "status": "proved"
+          },
+          {
+            "instruction": "sub_step",
+            "line": 39,
+            "rule": "ensure c.ceiling == old(c.ceiling)",
+            "status": "proved"
+          },
+          {
+            "instruction": "sub_step",
+            "line": 10,
+            "rule": "always value <= ceiling (c: Counter)",
+            "status": "proved"
+          }
+        ],
+        "rules_proved": 9,
+        "rules_total": 9,
+        "source_sha256": "1ac23447184eb6c53d51f161135afbed6b71c5c5e6e6db775155933510599f8e",
+        "status": "proved"
+      },
+      "split_balance": {
+        "bytes_status": "proved",
+        "elf_bytes": 1336,
+        "elf_sha256": "27bbda6dfe50ea0d4abf3c7894285c296b883780f4fbf770e927041edc517ac7",
+        "idl_bytes": 2300,
+        "idl_lf_sha256": "b1f08f3262ac77213ec6a5d49f55e3eb6fed65d54711f7de9af140517b5a12e0",
+        "optimize": false,
+        "program": "r3_split_balance",
+        "proof_verdict_core_sha256": "642f1fab73278c8e9429964cb2caecec20d2a6ff8412781653a3c5c834e3018f",
+        "rules": [
+          {
+            "instruction": "init_bucket",
+            "line": 18,
+            "rule": "ensure b.free_units == initial_total",
+            "status": "proved"
+          },
+          {
+            "instruction": "init_bucket",
+            "line": 19,
+            "rule": "ensure b.locked_units == 0",
+            "status": "proved"
+          },
+          {
+            "instruction": "init_bucket",
+            "line": 10,
+            "rule": "always free_units <= total_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "init_bucket",
+            "line": 11,
+            "rule": "always locked_units == total_units - free_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "lock_units",
+            "line": 27,
+            "rule": "ensure b.total_units == old(b.total_units)",
+            "status": "proved"
+          },
+          {
+            "instruction": "lock_units",
+            "line": 10,
+            "rule": "always free_units <= total_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "lock_units",
+            "line": 11,
+            "rule": "always locked_units == total_units - free_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "unlock_units",
+            "line": 35,
+            "rule": "ensure b.total_units == old(b.total_units)",
+            "status": "proved"
+          },
+          {
+            "instruction": "unlock_units",
+            "line": 10,
+            "rule": "always free_units <= total_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "unlock_units",
+            "line": 11,
+            "rule": "always locked_units == total_units - free_units (b: Bucket)",
+            "status": "proved"
+          }
+        ],
+        "rules_proved": 10,
+        "rules_total": 10,
+        "source_sha256": "d5e7f375c4f408b5875e552b3859c1bcbec954db93139c30400bf8012f803d7a",
+        "status": "proved"
+      }
+    },
+    "optimized": {
+      "checked_accumulator": {
+        "bytes_status": "proved",
+        "elf_bytes": 1224,
+        "elf_sha256": "a8229d5a9e0f2cbba29e8ded17a70bc1a5f9c1a0b0caefa79820464fbf0f0ce0",
+        "idl_bytes": 2097,
+        "idl_lf_sha256": "8b1780cc50eace021ecabc013ae06c8d895558119980cb9cb3fcb749e49636cf",
+        "optimize": true,
+        "program": "r3_checked_accumulator",
+        "proof_verdict_core_sha256": "8efad831e03e58e806edcb24e60d749941b57b3d22b79e3fd3ff52b7ad8c47f2",
+        "rules": [
+          {
+            "instruction": "create_acc",
+            "line": 10,
+            "rule": "always total <= cap (a: Accumulator)",
+            "status": "proved"
+          },
+          {
+            "instruction": "record_sample",
+            "line": 25,
+            "rule": "ensure a.total == old(a.total) + x",
+            "status": "proved"
+          },
+          {
+            "instruction": "record_sample",
+            "line": 26,
+            "rule": "ensure a.samples == old(a.samples) + 1",
+            "status": "proved"
+          },
+          {
+            "instruction": "record_sample",
+            "line": 10,
+            "rule": "always total <= cap (a: Accumulator)",
+            "status": "proved"
+          },
+          {
+            "instruction": "clear_acc",
+            "line": 32,
+            "rule": "ensure a.total == 0",
+            "status": "proved"
+          },
+          {
+            "instruction": "clear_acc",
+            "line": 33,
+            "rule": "ensure a.cap == old(a.cap)",
+            "status": "proved"
+          },
+          {
+            "instruction": "clear_acc",
+            "line": 10,
+            "rule": "always total <= cap (a: Accumulator)",
+            "status": "proved"
+          }
+        ],
+        "rules_proved": 7,
+        "rules_total": 7,
+        "source_sha256": "e851c1b5291d0fe7357b3e3039d7c76295ea563c18047a33d3c05cbc2cb3cf9c",
+        "status": "proved"
+      },
+      "checked_counter": {
+        "bytes_status": "proved",
+        "elf_bytes": 1400,
+        "elf_sha256": "f3ac564e485381bf7d15e7967061cb75f0e2471c7d082dcf1cd03984e0501aef",
+        "idl_bytes": 2594,
+        "idl_lf_sha256": "53b64c978fd3897c312dd3a4aaecf7d70108c2c88330c4670d54ee570a8e629a",
+        "optimize": true,
+        "program": "r3_checked_counter",
+        "proof_verdict_core_sha256": "392bd92422361be44e175bb73ecba5272a7d73b8f61344c64f6d12fd8df1aec1",
+        "rules": [
+          {
+            "instruction": "init",
+            "line": 18,
+            "rule": "ensure c.value == 0",
+            "status": "proved"
+          },
+          {
+            "instruction": "init",
+            "line": 19,
+            "rule": "ensure c.ceiling == ceiling",
+            "status": "proved"
+          },
+          {
+            "instruction": "init",
+            "line": 10,
+            "rule": "always value <= ceiling (c: Counter)",
+            "status": "proved"
+          },
+          {
+            "instruction": "add_step",
+            "line": 28,
+            "rule": "ensure c.value == old(c.value) + delta",
+            "status": "proved"
+          },
+          {
+            "instruction": "add_step",
+            "line": 29,
+            "rule": "ensure c.ceiling == old(c.ceiling)",
+            "status": "proved"
+          },
+          {
+            "instruction": "add_step",
+            "line": 10,
+            "rule": "always value <= ceiling (c: Counter)",
+            "status": "proved"
+          },
+          {
+            "instruction": "sub_step",
+            "line": 38,
+            "rule": "ensure old(c.value) - c.value == delta",
+            "status": "proved"
+          },
+          {
+            "instruction": "sub_step",
+            "line": 39,
+            "rule": "ensure c.ceiling == old(c.ceiling)",
+            "status": "proved"
+          },
+          {
+            "instruction": "sub_step",
+            "line": 10,
+            "rule": "always value <= ceiling (c: Counter)",
+            "status": "proved"
+          }
+        ],
+        "rules_proved": 9,
+        "rules_total": 9,
+        "source_sha256": "1ac23447184eb6c53d51f161135afbed6b71c5c5e6e6db775155933510599f8e",
+        "status": "proved"
+      },
+      "split_balance": {
+        "bytes_status": "proved",
+        "elf_bytes": 1248,
+        "elf_sha256": "5927a76ead0293fef3921b15d6b1183148a91166bd7b411d34924c9d9584602d",
+        "idl_bytes": 2300,
+        "idl_lf_sha256": "b1f08f3262ac77213ec6a5d49f55e3eb6fed65d54711f7de9af140517b5a12e0",
+        "optimize": true,
+        "program": "r3_split_balance",
+        "proof_verdict_core_sha256": "135e511595eec6bebd5f84c20d47e4d8f5c4b06f9c07df67e267d025d8d8eccd",
+        "rules": [
+          {
+            "instruction": "init_bucket",
+            "line": 18,
+            "rule": "ensure b.free_units == initial_total",
+            "status": "proved"
+          },
+          {
+            "instruction": "init_bucket",
+            "line": 19,
+            "rule": "ensure b.locked_units == 0",
+            "status": "proved"
+          },
+          {
+            "instruction": "init_bucket",
+            "line": 10,
+            "rule": "always free_units <= total_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "init_bucket",
+            "line": 11,
+            "rule": "always locked_units == total_units - free_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "lock_units",
+            "line": 27,
+            "rule": "ensure b.total_units == old(b.total_units)",
+            "status": "proved"
+          },
+          {
+            "instruction": "lock_units",
+            "line": 10,
+            "rule": "always free_units <= total_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "lock_units",
+            "line": 11,
+            "rule": "always locked_units == total_units - free_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "unlock_units",
+            "line": 35,
+            "rule": "ensure b.total_units == old(b.total_units)",
+            "status": "proved"
+          },
+          {
+            "instruction": "unlock_units",
+            "line": 10,
+            "rule": "always free_units <= total_units (b: Bucket)",
+            "status": "proved"
+          },
+          {
+            "instruction": "unlock_units",
+            "line": 11,
+            "rule": "always locked_units == total_units - free_units (b: Bucket)",
+            "status": "proved"
+          }
+        ],
+        "rules_proved": 10,
+        "rules_total": 10,
+        "source_sha256": "d5e7f375c4f408b5875e552b3859c1bcbec954db93139c30400bf8012f803d7a",
+        "status": "proved"
+      }
+    }
+  },
+  "cross_platform_matrix_verification": {
+    "cross_platform_findings": {
+      "lf_checkout_notiming_proof_identical_across_linux_macos_windows": true,
+      "raw_proof_json_embeds_wallclock_seconds": true,
+      "sbpf_elf_and_idl_deterministic_across_all_tested_hosts": true,
+      "windows_autocrlf_changes_toolchain_compiler_sha256_only": true
+    },
+    "environments_verified": [
+      "linux-x86_64",
+      "linux-arm64",
+      "windows-x86_64-lf",
+      "windows-x86_64-crlf"
+    ],
+    "local_replay_matches_all_recorded_elves_idls_and_verdicts": true,
+    "matrix_file": "receipts/r3-03-cross-platform-matrix.json",
+    "matrix_lf_sha256": "0258b8a8cdf9cc49471b9df19dcf6fb8955bd0960c4f602c3e72e631a1d08503"
+  },
+  "crust_checkout_pin_verified": true,
+  "crust_pin": "c8009ac2f029bca4f25b2b2aa874b8e5f329ecc9",
+  "evidence_separation": {
+    "exhaustive_finite_checks": "24 fresh builds (4 per program x 2 optimization modes x 3 synthetic programs) verified byte-identical for sBPF ELF (.so), IDL (.idl.json), and verdict-core proof receipts, plus 4 planted negative fault controls and parity against the recorded 3-OS matrix.",
+    "formal_theorems": "Single-program Z3 sBPF bytecode proofs emitted by crustcli for the rules written in each synthetic example; not a theorem about compiler determinism across unpinned hosts or upstream Lean-SVM (#228).",
+    "sampled_tests": "None."
+  },
+  "expected_lf_compiler_sha256": "fe1402f6213718b159a84e43993a0288183d14e4a5f1fe1d6eb8734e9c5ddfe0",
+  "negative_tamper_controls": [
+    {
+      "control": "tamper_elf_sha256",
+      "detected": true,
+      "divergence_count": 1
+    },
+    {
+      "control": "tamper_proof_verdict_core_sha256",
+      "detected": true,
+      "divergence_count": 1
+    },
+    {
+      "control": "downgrade_rules_proved",
+      "detected": true,
+      "divergence_count": 1
+    },
+    {
+      "control": "inject_intra_host_run2_divergence",
+      "detected": true,
+      "divergence_count": 1
+    }
+  ],
+  "not_established": [
+    "No claim of compiler determinism across unpinned hosts, unpinned Python runtimes, or arbitrary Crust programs outside the tested corpus.",
+    "No modification to upstream Crust compiler semantics and no claim to solve or address upstream aeyakovenko/lean-svm#228.",
+    "Raw .proof.json files include wall-clock `seconds` (causing raw byte drift across 0.1s boundaries) and `toolchain.compiler_sha256` (which changes on Windows if Crust is checked out with git core.autocrlf=true because compiler/version.py hashes raw bytes of compiler/*.py without LF normalization, even though emitted .so ELF bytes remain identical).",
+    "Strictly offline synthetic arithmetic fixtures; not an audit and makes no claim about deployed programs or live networks."
+  ],
+  "same_host_verification": {
+    "all_crustcli_receipt_rechecks_passed": true,
+    "all_elves_idls_and_notiming_receipts_identical": true,
+    "fresh_builds_per_program_per_mode": 4,
+    "independent_build_twice_invocations": 2,
+    "total_program_builds_verified": 24
+  },
+  "schema": "crust-r3/compiler-reproducibility-receipt/v1",
+  "slot": "R3-03",
+  "sources_lf_sha256": {
+    "build_twice.py": "09dce5b7761b8e28cf6839484143c25e96b5c6606154aa35fb32e133c984fc23",
+    "compare.py": "22c3cf756066a49f1536089db376e54c617080ebfe66eb336d53026d1b29723d",
+    "examples/checked_accumulator.crust": "e851c1b5291d0fe7357b3e3039d7c76295ea563c18047a33d3c05cbc2cb3cf9c",
+    "examples/checked_counter.crust": "1ac23447184eb6c53d51f161135afbed6b71c5c5e6e6db775155933510599f8e",
+    "examples/split_balance.crust": "d5e7f375c4f408b5875e552b3859c1bcbec954db93139c30400bf8012f803d7a",
+    "run_r3_03.py": "9bb4f1a899c810a7319d01b7a21a86b04eea6321ccc2d4d300a22b45eedaa44e"
+  },
+  "upstream_reference": "https://github.com/aeyakovenko/lean-svm/issues/228"
+}
