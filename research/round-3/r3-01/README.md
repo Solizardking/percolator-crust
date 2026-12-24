@@ -1,137 +1,129 @@
 # R3-01 — Joint invariant reference model (Crust × Percolator Round 3)
 
-**Status: proposed research — not funded/activated. Owner approval required before publishing,
-funding or sharing upstream.** Nothing here is a bounty offer, and no payment is promised.
+Upstream context (read-only): [aeyakovenko/lean-svm#248 "One invariant over two programs"](https://github.com/aeyakovenko/lean-svm/issues/248),
+opened by `aeyakovenko` on 2026-12-24. This directory is an independent, offline synthetic Crust
+reference model and evidence bundle for Round 3 slot `R3-01` ([`Solizardking/Crust#321`](https://github.com/Solizardking/Crust/issues/321)).
+It is not a solution to `lean-svm#248`, not a contribution to Lean-SVM or upstream Percolator, and
+not endorsed by upstream authors.
 
-Upstream reference: [aeyakovenko/lean-svm#248 "One invariant over two programs"](https://github.com/aeyakovenko/lean-svm/issues/248),
-opened by aeyakovenko on 2026-12-24 (open when read on 2026-12-24). This directory is an independent,
-synthetic Crust demonstration inspired by that issue. It is not a solution to it, not a contribution to
-Lean-SVM, and not endorsed by its author.
+## 1. Clean-room baseline reproduction (`661d3f23` + Crust `c8009ac2`)
 
-## The example
+Before extending the model or corpus, the untouched baseline at `Solizardking/percolator-crust`
+commit `661d3f23311dca4cea9a55fc648db2b30b1997d4` was rerun from a fresh checkout against a clean
+`Solizardking/Crust` checkout pinned at `c8009ac2f029bca4f25b2b2aa874b8e5f329ecc9` with `z3-solver 5.5.0`:
 
-Two small fictional ledgers that keep books about the same units:
+- **Two back-to-back baseline reruns** on the clean machine were byte-identical (`SHA-256 b07a253b87c4d820e109c120349c8ce1b799f2ec26a7cbe374eaa745d63c492f`).
+- **Field-by-field diff against recorded baseline receipt** (`c93a04beee5daa1e5d9fb903d4af00c1dcea82fdc9dbf626ea71180c5a5413d4`):
+  **every** source hash, `generated_python_sha256`, `compiler_sha256`, sBPF ELF binary hash
+  (`pool_ledger.so` `c375cee846df7ed1232a6f0d1e0c7ef7cec1e5dffa5563ae313e4e2ec066818d` `10/10` rules proved;
+  `market_ledger.so` `b98afcb67ecf5850b1128551cd51d5b2350a62cb731d750fbae1403d705c312a` `9/9` rules proved),
+  all `20/20` fixture steps, `28` reachable `(6, 3)` states, `212` permitted transitions, `226` rejected steps,
+  and `138` faulty steps matched identically. The **sole** differing JSON value was the host Python
+  interpreter string (`"python": "3.14.1"` vs `"3.12.15"`). In `v2` of `run_r3_01.py`, `"python"` is
+  replaced by `"python_minimum": "3.10"` (and LF normalization is enforced on source hashes and stdout)
+  so reruns across different Python `3.10+` versions and operating systems produce byte-identical receipts.
 
-- **Pool ledger (program A)**: `pool_cash` (units the pool holds) and `pool_issued` (units issued to the pair).
-- **Market ledger (program B)**: `market_held` (units the market holds) and `market_seen_issued`
-  (the market's own copy of the issued total).
+### Two broken-joint local-guard gaps found and closed in `joint_model.crust`
 
-The joint state is `S = (pool_cash, pool_issued, market_held, market_seen_issued)`. All participants and
-numbers are invented.
+Evaluating `joint_model.crust` on desynchronized / broken-joint pre-states (`¬ J(S)`, as exercised by
+the baseline's own `receiving-ledger-guard-on-broken-joint-state` trace) exposed two guard parity
+gaps between `joint_model.crust` and `market_ledger.crust`:
 
-### Invariant, in plain language
+1. **Gap G1 (`kind == 1` deposit `market_seen_issued` overflow on desynchronized state)**:
+   - Baseline `step_error` checked `pool_cash > U64_MAX - amount` and `pool_issued > U64_MAX - amount`,
+     omitting `market_seen_issued > U64_MAX - amount` (which `market_ledger.crust` `note_deposit`
+     enforces via checked `u64` addition).
+   - **Minimal reproducer**: from `[U64_MAX - 10, U64_MAX - 10, 0, U64_MAX]` (reachable in 2 steps from
+     `[0, 0, 0, 0]` via deposit `U64_MAX` followed by faulty withdraw `kind 8` of `10`, with both local
+     invariants true), `step [1, 1]` returned `error = 0` and evaluated `U64_MAX + 1` in
+     `next_market_seen_issued` (trapping in Crust `u64` and overflowing to `2^64` in the Python oracle).
+   - **Fix**: `else if market_seen_issued > U64_MAX - amount { 6 }`.
+2. **Gap G2 (`kind == 2` withdraw missing `market_ledger.crust` `note_withdraw` local guard)**:
+   - `market_ledger.crust` `note_withdraw` requires `amount <= market.seen_issued - market.held` so
+     `always held <= seen_issued` cannot be broken. Baseline `joint_model.crust` checked only
+     `amount > pool_cash` (`3`) and `amount > pool_issued` (`5`).
+   - **Minimal reproducers**: on `[60, 100, 40, 80]` (`pool_local_ok = true`, `market_local_ok = true`),
+     `step [2, 50]` was permitted (`error = 0`) and transitioned to `[10, 50, 40, 30]`, violating
+     `market_local_ok`; on `[60, 100, 0, 20]`, `step [2, 50]` underflowed `market_seen_issued - amount`.
+   - **Fix**: `else if market_held > market_seen_issued { 7 } else if amount > market_seen_issued - market_held { 7 }`.
 
-> The units the pool holds plus the units the market holds always equal the total the pool says was
-> issued, and the market's copy of that total always agrees with the pool's.
+Both fixes are conservative on all states satisfying `J(S)` (`market_seen_issued == pool_issued` and
+`pool_cash == pool_issued - market_held`), preserving the exact `(6, 3)` reachable state graph (`28` states,
+`212` permitted transitions, `226` rejected steps, `138` faulty steps).
 
-Formally, `J(S)`: `pool_cash + market_held == pool_issued` and `market_seen_issued == pool_issued`.
-(`joint_model.crust` writes the sum without addition, as `market_held == pool_issued - pool_cash` after
-`pool_cash <= pool_issued`, so the check itself cannot overflow `u64`.)
+## 2. Model overview & extensions
 
-Each ledger alone can only check its own fields:
+Two fictional ledgers track abstract `u64` units across `S = (pool_cash, pool_issued, market_held, market_seen_issued)`:
 
-- pool: `pool_cash <= pool_issued`
-- market: `market_held <= market_seen_issued`
+- **Joint invariant `J(S)`**: `pool_cash <= pool_issued && market_held == pool_issued - pool_cash && market_seen_issued == pool_issued`
+  (written in subtraction form so evaluating `J(S)` never overflows `u64`).
+- **Single-ledger checks**: `pool_local_ok: pool_cash <= pool_issued`; `market_local_ok: market_held <= market_seen_issued`.
+- **Primary transitions (`step_error` / `next_*`, kinds `1..8`; `0` and `>= 9` return `error = 1`)**:
+  - `1` pool deposit + market `note_deposit` (`a > 0`, no `u64` overflow on `pool_cash`, `pool_issued`, or `market_seen_issued`).
+  - `2` pool withdraw + market `note_withdraw` (`a > 0`, `a <= pool_cash`, `a <= pool_issued`, `market_held <= market_seen_issued`, `a <= market_seen_issued - market_held`).
+  - `3` coordinated `pool -> market` (`a > 0`, `a <= pool_cash`, `market_held <= U64_MAX - a`, `market_held + a <= market_seen_issued`).
+  - `4` coordinated `market -> pool` (`a > 0`, `a <= market_held`, `pool_cash <= U64_MAX - a`, `pool_cash + a <= pool_issued`).
+  - `5` third/stranger program (no ledger changes).
+  - `6, 7, 8` negative-evidence single-sided / uncoordinated faults (debit pool only, debit market only, withdraw without updating `market_seen_issued`).
+- **Extended negative-evidence faults (`ext_fault_*`, `fkind 1..3`)**:
+  - `fkind 1`: uncoordinated pool deposit (`market_seen_issued` left stale).
+  - `fkind 2`: unbacked market credit (`market_held += a` within `market_seen_issued` without debiting `pool_cash`).
+  - `fkind 3`: missing caller rollback (`pool_cash -= a` persists when market's receive guard refuses).
+- **Staged caller-callee + signer + re-entry functions (`staged_step_*`)**:
+  - Separates `caller_only_error` from `callee_only_error` for `kinds 1..5`, enforcing atomic caller rollback whenever the callee refuses (`error 6` or `7`), signer authorization (`error 8` when `kind != 5 && signer_ok == 0`), and re-entry refusal (`error 9` when `reentry_depth > 0`).
+- **Machine-checked Lean `4.36.0` inductive proof (`JointInvariantProof.lean`)**:
+  - Standalone, dependency-free Lean `4.36.0` formalization of the synthetic 4-field `u64` transition model proving arbitrary-length trace preservation (`R301JointModel.initial_trace_preserves_joint`), broken-joint local-guard preservation (`broken_joint_withdraw_preserves_market_local`), and local-vs-joint non-implication (`local_checks_do_not_imply_joint`) using only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-### Permitted transitions
-
-| Kind | Step | Effect |
-| --- | --- | --- |
-| 1 | pool deposit `a > 0` | `pool_cash += a`, `pool_issued += a`, `market_seen_issued += a` |
-| 2 | pool withdraw `a > 0`, `a <= pool_cash` | `pool_cash -= a`, `pool_issued -= a`, `market_seen_issued -= a` |
-| 3 | pool → market `a > 0`, `a <= pool_cash`, market guard `market_held + a <= market_seen_issued` | `pool_cash -= a`, `market_held += a` |
-| 4 | market → pool `a > 0`, `a <= market_held`, pool guard `pool_cash + a <= pool_issued` | `market_held -= a`, `pool_cash += a` |
-| 5 | third program | no ledger changes |
-
-A step that fails a guard is rejected and leaves every field unchanged. Kinds 6, 7 and 8 are deliberately
-faulty steps used only as negative evidence: 6 debits the pool without crediting the market, 7 debits the
-market without crediting the pool, and 8 withdraws from the pool without updating the market's copy.
-
-### Assumptions
-
-1. All values are `u64`; Crust arithmetic is checked, and overflow or underflow stops the step.
-2. A coordinated cross-program step (kinds 3 and 4) is modeled as **one atomic function over both
-   ledgers**. Crust program syntax cannot call another program, so no CPI, signer rule, account
-   ownership rule or reentrancy rule is modeled.
-3. Only the listed steps change the ledgers. Kind 5 stands for every instruction of any other program.
-4. Ledgers start at `(0, 0, 0, 0)`, which satisfies `J`.
-5. Deposits and withdrawals are the only steps that change the issued total, and they update both copies.
-6. Units are abstract numbers. There are no tokens, lamports, prices, shares or rounding.
-
-## Files
+## 3. Files
 
 | File | Purpose |
 | --- | --- |
-| `joint_model.crust` | Joint transition model and invariant checks, Crust functions over `u64` |
-| `pool_ledger.crust` | Program A as a Crust `program` with its own `always` rule |
-| `market_ledger.crust` | Program B as a Crust `program` with its own `always` rule |
-| `fixtures.json` | Hand-written deterministic fixtures: ordinary steps, rejected inputs, overflow, faulty steps |
-| `run_r3_01.py` | Offline replay; writes the JSON receipt to stdout |
-| `receipts/r3-01-receipt.json` | Receipt from the recorded run |
-| `COMPARISON.md` | Model guarantees, evidence boundaries and gaps vs lean-svm#248 |
+| `joint_model.crust` | Primary `1..8` transitions (with G1/G2 fixes), `ext_fault_*` (`1..3`), and `staged_step_*` (signer, no-reentry, callee rollback) |
+| `pool_ledger.crust` | Standalone program A with `always cash <= issued` (unchanged from `661d3f2`) |
+| `market_ledger.crust` | Standalone program B with `always held <= seen_issued` (unchanged from `661d3f2`) |
+| `JointInvariantProof.lean` | Core Lean `4.36.0` inductive trace preservation proof over the synthetic model |
+| `fixtures.json` | `15` primary traces (`66` hand-written steps), `7` staged call cases, `4` extended fault cases, and `(6,3)` + `(12,5)` bounds |
+| `run_r3_01.py` | Offline 3-way replay, bounded enumerations, reordering/duplication sweep, 6-fault mutation self-test, and deterministic receipt generator |
+| `receipts/r3-01-receipt.json` | Deterministic UTF-8 LF receipt (`SHA-256 3982f1b24fd8fc8cb1970cdcfbbe03cda2f5d7afda7c776e98b1aefd863e3855`) |
+| `COMPARISON.md` | Guarantee matrix, evidence tier separation, and remaining capability gaps vs `lean-svm#248` |
 
-## Rerun from a clean checkout
+## 4. Rerun from a clean checkout
 
 ```sh
-git clone https://github.com/Solizardking/percolator-crust.git
-cd percolator-crust && git checkout research/r3-01-joint-invariants
-git clone https://github.com/Solizardking/Crust.git /tmp/crust-r3 && git -C /tmp/crust-r3 checkout c8009ac2f029bca4f25b2b2aa874b8e5f329ecc9
+git clone -b crust https://github.com/Solizardking/percolator-crust.git
+cd percolator-crust
+git clone https://github.com/Solizardking/Crust.git /tmp/crust-r3
+git -C /tmp/crust-r3 checkout c8009ac2f029bca4f25b2b2aa874b8e5f329ecc9
 
-# Joint fixtures and bounded enumeration only (Python 3.10+, standard library):
-python3 research/round-3/r3-01/run_r3_01.py --crust-home /tmp/crust-r3 --skip-programs
+# 1. Joint fixtures, bounded enumerations, reordering/duplication, and fault-injection only (Python 3.10+ stdlib):
+python3 research/round-3/r3-01/run_r3_01.py --crust-home /tmp/crust-r3 --skip-programs > /tmp/r3-01-no-prover.json
 
-# Full run, including the Z3 proofs of both ledger programs (needs z3-solver 5.5.0):
+# 2. Full deterministic run including Z3 sBPF proofs of both standalone ledgers (z3-solver 5.5.0):
 python3 -m pip install z3-solver==5.5.0
 python3 research/round-3/r3-01/run_r3_01.py --crust-home /tmp/crust-r3 > /tmp/r3-01-receipt.json
-diff <(git show HEAD:research/round-3/r3-01/receipts/r3-01-receipt.json) /tmp/r3-01-receipt.json
+diff -u research/round-3/r3-01/receipts/r3-01-receipt.json /tmp/r3-01-receipt.json
+
+# 3. Optional: typecheck the Lean 4.36.0 inductive proof over the synthetic transcription:
+lean research/round-3/r3-01/JointInvariantProof.lean
 ```
 
-The runner refuses a Crust checkout that is not clean at `c8009ac2` unless
-`--allow-unpinned-local-tree` is given; in that case the receipt says `"crust_checkout_pin_verified": false`.
-Exit code 0 means every check held.
+## 5. Summary of verified evidence (kept strictly separate)
 
-## What the recorded run established
+1. **Finite adversarial fixtures & staged call replay**: `15` primary traces (`66` steps: `29` accepted, `37` rejected across `u64` `U64_MAX` edges, broken-joint G1/G2 guards, unknown kinds `{0, 9, 10, 11, 12, 42, 255, U64_MAX}`, zero amounts, reordered steps, and duplicated replays), `7` staged signer/re-entry/callee-rollback cases, and `4` extended fault cases. Crust interpreter, Crust generated Python, and the independent Python oracle agreed on all **`34,426`** Crust function calls.
+2. **Bounded exhaustive enumerations (exhaustive only within bounds)**:
+   - `(max_value=6, max_amount=3)`: `28` reachable states, `212` permitted transitions, `226` rejected steps (`J` and both local invariants held everywhere); `138/138` `kinds 6..8` and `130/130` `fkind 1..2` permitted faulty steps broke `J` while keeping **both** single-ledger checks true.
+   - `(max_value=12, max_amount=5)`: `91` reachable states, `1,211` permitted transitions, `889` rejected steps; `840/840` `kinds 6..8` permitted faulty steps broke `J` while keeping both local checks true.
+   - **Reordering & duplication sweep** over all `28` reachable `(6, 3)` states: `336` back-to-back duplicate pairs (`72` second-duplicate refusals verified atomic) and `588` reordered step pairs (`197` order-sensitive guard pairs verified; `J` preserved in `100%`).
+   - **Fault-injection self-test**: `6/6` planted model mutations (`F1`–`F6`) caught automatically.
+3. **Single-program Z3 bytecode proofs**: `crust program` compiled `pool_ledger.crust` (`10/10` rules proved) and `market_ledger.crust` (`9/9` rules proved) to sBPF and verified their standalone rules with Z3.
+4. **Synthetic model Lean `4.36.0` theorem**: `JointInvariantProof.lean` machine-checks arbitrary-length trace preservation for the Lean transcription of `step_error` / `next_*` (`kinds 1..5`).
 
-From `receipts/r3-01-receipt.json` (Crust `c8009ac2`, clean; Python 3.13.5; Z3 5.5.0):
+## 6. Evidence boundaries and limitations
 
-- **Fixtures**: 20 steps — 11 accepted permitted steps, 9 rejected invalid inputs (zero amount, unknown
-  kind, insufficient cash or units, overflow, receiving-ledger guard), and 3 faulty single-sided steps
-  that were accepted by their own guards but broke `J`. Every step matched the hand-written expectation
-  and an independent Python transcription of the model. The interpreter and the generated Python
-  backend agreed on every call.
-- **Bounded enumeration**: from the initial state, every state reachable by permitted steps of kinds 1–5
-  with amounts up to 3 and all fields at most 6: 28 states, 212 permitted transitions, 226 rejected
-  steps. `J` and both local checks held after every permitted transition. This is exhaustive **only
-  within these bounds**.
-- **Negative evidence**: from every reachable bounded state, 138 faulty steps of kinds 6–8 were
-  permitted by their guards; all 138 broke `J`, and all 138 kept **both** single-ledger checks true.
-  So the two local checks together do not imply the joint invariant.
-- **Single-program evidence**: `crust program` compiled each ledger to sBPF and proved every rule
-  written in it with Z3: pool 10/10, market 9/9, status `proved`.
+- **No CPI in Crust `program` syntax**: Crust `program` files cannot invoke another program (`docs/write-a-program.md`, "Not supported yet"), declare at most one `program` per file, and restrict `always` rules to that program's own accounts. Consequently, cross-program coordination, signer checks, re-entry refusal, and callee-failure rollback are modeled in the Crust **function** layer (`joint_model.crust`), not proved over multi-program sBPF CPI execution.
+- **Separate domains of proof**: The Z3 proofs cover each standalone ledger's compiled sBPF bytes against its own local rule (`cash <= issued` or `held <= seen_issued`), saying nothing about the paired ledger. The Lean `4.36.0` proof covers the abstract 4-field `u64` transition model over arbitrary trace lengths, saying nothing about compiled sBPF bytes, Solana account serialization, or runtime CPI semantics.
+- **No upstream or production claim**: All ledgers, balances, and fault kinds are offline synthetic devices. Nothing here applies to deployed programs, live networks, or upstream Percolator / Lean-SVM theorems.
 
-Two reruns produced byte-identical receipts (SHA-256
-`c93a04beee5daa1e5d9fb903d4af00c1dcea82fdc9dbf626ea71180c5a5413d4`).
+## 7. AI contribution disclosure
 
-## Evidence boundaries and limitations
-
-- The joint-state evidence is finite testing plus bounded enumeration. It is **not a theorem**. No
-  induction over arbitrary traces or unbounded values was machine-checked.
-- The single-program proofs cover only the rules written in each file, over each program's compiled
-  bytes, under the prover's documented assumptions (its sBPF model, Z3, input layout, rollback on
-  error). They say nothing about the other ledger.
-- Nothing here shows anything about upstream Percolator or Lean-SVM programs, real CPI behavior,
-  deployed programs, or the runtime.
-- Capability gap: Crust `program` syntax cannot call other programs
-  ([docs/write-a-program.md, "Not supported yet"](https://github.com/Solizardking/Crust/blob/c8009ac2f029bca4f25b2b2aa874b8e5f329ecc9/docs/write-a-program.md)),
-  a file can declare only one `program`, and `always` rules can only speak about the program's own
-  accounts. A program can read another program's account (`account X from "<address>" tagged "..."`),
-  but only read it, it takes no `always` rules, and the proof says nothing about what the other program
-  writes. So the joint step and the joint invariant are expressed in the Crust **function** layer and
-  checked by the Python runner, not proved as program rules.
-- The faulty steps are modeling devices. They are not attacks and do not reproduce any vulnerability.
-
-## AI contribution disclosure
-
-Prepared with an AI coding assistant (Grok Bot) at the owner's request on 2026-12-24. The assistant
-wrote the model, fixtures, runner and documentation and ran the commands recorded here. A human owner
-review and an independent reviewer rerun are still required before any claim is promoted.
+Baseline drafted with Grok Bot on 2026-12-24; clean-room reproduction, G1/G2 guard fixes, adversarial `u64`/reordering/duplication/staged-rollback extensions, deterministic v2 receipt, and `JointInvariantProof.lean` prepared by `@devtino2605` with AI coding assistance (Gemini) for Round 3 slot `R3-01`.
