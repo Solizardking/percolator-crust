@@ -7,3 +7,6 @@ __pycache__/
 
 # Crust and Anton, fetched by crust/evidence_check.py
 .evidence/
+
+# Generated Evidence Passport bundles (regenerate with evidence-passport/verify_all.sh)
+evidence-passport/out/

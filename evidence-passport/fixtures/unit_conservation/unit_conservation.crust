@@ -1,0 +1,45 @@
+// Bounded conservation of fictional units. Original neutral teaching fixture.
+//
+// One account holds two buckets, a and b, of fictional credits. Their sum is the
+// recorded total, and the total never exceeds the cap chosen at open. Moving
+// units from one bucket to the other keeps a + b == total. Units are fictional:
+// nothing here holds, moves or prices any real asset, and nothing maps to a
+// deployed protocol.
+program unit_conservation;
+
+account Buckets {
+    a: u64,
+    b: u64,
+    total: u64,
+    cap: u64,
+
+    always a + b == total;
+    always total <= cap;
+}
+
+instruction open(buckets: new Buckets, a: u64, b: u64, cap: u64) {
+    require a <= cap;
+    require b <= cap - a;
+    buckets.a = a;
+    buckets.b = b;
+    buckets.total = a + b;
+    buckets.cap = cap;
+}
+
+instruction move_a_to_b(buckets: mut Buckets, amount: u64) {
+    require amount > 0;
+    require amount <= buckets.a;
+    buckets.a = buckets.a - amount;
+    buckets.b = buckets.b + amount;
+    ensure buckets.a + buckets.b == old(buckets.a) + old(buckets.b);
+    ensure buckets.total == old(buckets.total);
+}
+
+instruction move_b_to_a(buckets: mut Buckets, amount: u64) {
+    require amount > 0;
+    require amount <= buckets.b;
+    buckets.b = buckets.b - amount;
+    buckets.a = buckets.a + amount;
+    ensure buckets.a + buckets.b == old(buckets.a) + old(buckets.b);
+    ensure buckets.total == old(buckets.total);
+}
