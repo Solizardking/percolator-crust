@@ -1,0 +1,274 @@
+{
+  "schema": "percolator-crust/evidence-index/v1",
+  "index_version": "1.0.0",
+  "generated_for": "Draft PR docs/evidence-index-and-receipt-schema (offline documentation only)",
+  "disclaimer": "Independent Crust research inspired by Toly's Percolator work and the original Round 1 bounty earned by @0rdlibrary. Not affiliated with or endorsed by Toly, Percolator, AnTT or their maintainers. Not an audit. No production readiness claimed.",
+  "evidence_tiers": {
+    "a": "(a) document/provenance check",
+    "b": "(b) model theorem/kernel check",
+    "c": "(c) compiler/model conformance over fictional fixtures",
+    "d": "(d) independently reproduced evidence",
+    "e": "(e) exact-bytecode refinement"
+  },
+  "tier_rule": "A result at one tier does not imply a result at another tier. Historical counts are version-scoped evidence, not new measurements.",
+  "pins": {
+    "percolator_crust_main": "7da923d90b90f5f88b22db00044c1fce9f4c806b",
+    "percolator_crust_crust_branch": "802df0464d7c91a50570d89a3a3960da93547520",
+    "crust_ledger_main": "6f581c7e8a914caabb8f51390d6be567597ff44c",
+    "historical_antt_check_tree_commit": "9e83273ae057379738f760f4142654c7c2fe175d",
+    "historical_ci_run_51136815686_head": "0e7d4123bff8a8319266bada4066351dd3e9dffc",
+    "live_site_deploy_commit_metadata": "16a208cc22bd6345f8f11b4d6ee1837e05c7fbf8"
+  },
+  "entries": [
+    {
+      "id": "HIST-ANTT-4384",
+      "title": "Historical AnTT check: 4,384 declarations across 163 modules",
+      "status": "historical, author-reported",
+      "historical": true,
+      "tier": "b",
+      "source": {
+        "repository": "Solizardking/percolator-crust",
+        "branch": "crust",
+        "commit": "802df0464d7c91a50570d89a3a3960da93547520",
+        "path": "README.md",
+        "blob": "51a764096daba04d46cbcd87ff517d4849666b4b",
+        "sha256": "1574a9fd9dcc7eaaacceaed0202820aaded3cdeb13e6f72d7c17d452c501b3d6"
+      },
+      "recorded_at_tree": "9e83273ae057379738f760f4142654c7c2fe175d",
+      "checker": "antt check --no-cache --memory-limit 3GiB src; checker rattle 3237c14; svm-antt 0257302",
+      "claim": "README on the crust branch records that on 2026-12-22 the src tree of 9e83273 passed the AnTT check with 163 modules and 4,384 declarations admitted, 0 rejected.",
+      "independently_checked_here": "Provenance only: the README text and the 163 .antt files under src/ at 9e83273 and at origin/crust were counted. The 4,384 declaration count was not re-derived.",
+      "not_run": [
+        "AnTT kernel re-check",
+        "Lean 4.36.0",
+        "runtime replay",
+        "exact-bytecode refinement",
+        "deployment"
+      ],
+      "limitations": [
+        "Not a new measurement.",
+        "main (7da923d) has a different src tree (156 .antt files) and its README says this integration has not been AnTT-checked.",
+        "Model-level only; nothing here reaches sBPF bytecode."
+      ]
+    },
+    {
+      "id": "HIST-CI-51136815686",
+      "title": "Historical CI run 51136815686 (opt-in compiled lifecycle replay lane)",
+      "status": "historical",
+      "historical": true,
+      "tier": "a",
+      "source": {
+        "repository": "Solizardking/percolator-crust",
+        "url": "https://github.com/Solizardking/percolator-crust/actions/runs/51136815686",
+        "commit": "0e7d4123bff8a8319266bada4066351dd3e9dffc"
+      },
+      "checker": "GitHub Actions workflow 'Crust compiled lifecycle replay (opt-in)'",
+      "claim": "GitHub records this run as success, created 2026-12-22 18:30 UTC (1:30 PM EST), pull_request event on clawd/lifecycle-replay-lane.",
+      "independently_checked_here": "Run metadata read through the GitHub API (conclusion, head SHA, workflow name). Logs and artifacts were not re-executed.",
+      "not_run": [
+        "Re-running the workflow",
+        "runtime replay",
+        "exact-bytecode refinement"
+      ],
+      "limitations": [
+        "A successful historical CI run is provenance, not a proof.",
+        "Current hosted Actions on this repository do not start because of an account billing lock."
+      ]
+    },
+    {
+      "id": "HIST-CRUST-MODEL-RECEIPTS",
+      "title": "Historical Crust model receipts on the crust branch",
+      "status": "historical, recorded receipts; not re-run here",
+      "historical": true,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/percolator-crust",
+        "branch": "crust",
+        "commit": "802df0464d7c91a50570d89a3a3960da93547520"
+      },
+      "checker": "Crust compiler pinned at d435a917441abc7323a6ace64787cc5f73b56006 (as recorded in the receipts)",
+      "claim": "crust/REVIEWER-GUIDE.md on the crust branch refers to seven model receipts.",
+      "files": [
+        {
+          "path": "crust/op9-model-receipt.json",
+          "sha256": "2dd9b7759b4b2b2ad95efc6195637d5dbbbcd0a46a1b99540f91b1fe4bd9f011"
+        },
+        {
+          "path": "crust/op9-prenav-model-receipt.json",
+          "sha256": "ed13976abb3494a22f56de98b64b01db91ec0a7022a5ec23365d4a961c7c1f58"
+        },
+        {
+          "path": "crust/op9-tail-model-receipt.json",
+          "sha256": "a323b0417034f28e79bd98a076c54e398abbece114ea49fd0573686ac385e646"
+        },
+        {
+          "path": "crust/op56-model-receipt.json",
+          "sha256": "5330afdd0672e4e4cc62fece567e223ac429fa64f3484749c01afe5e7e622501"
+        },
+        {
+          "path": "crust/ins-depwd-model-receipt.json",
+          "sha256": "9897be9fb4ffe41892af8285b870bfa9781b54636f747f4ca5c33c79d43b3a63"
+        },
+        {
+          "path": "crust/ins-receipt-model-receipt.json",
+          "sha256": "25e4fd3de4ff82d0e90092c1b6d9f9a2bb6360915eccac4beb40681ba741e6ba"
+        },
+        {
+          "path": "crust/core-linked-model-receipt.json",
+          "sha256": "67960dc8fdcebbe69e868a82e44cf51255d7354bb976c771f6ec636828e724c0"
+        },
+        {
+          "path": "crust/amm-swap-model-receipt.json",
+          "sha256": "936e6d7ab332e8ecd68e3c8e4762c8a915889a6ac4e0cedbed36a61ffc1c5ac9"
+        }
+      ],
+      "independently_checked_here": "File inventory and SHA-256 of each committed receipt file. Eight files match *-model-receipt.json; which seven the guide counts was not resolved here.",
+      "not_run": [
+        "Receipt replay with the pinned Crust compiler",
+        "runtime replay",
+        "Lean 4.36.0",
+        "exact-bytecode refinement"
+      ],
+      "limitations": [
+        "Receipts describe offline Crust models compared with recorded fixture bytes.",
+        "Not evidence about deployed programs."
+      ]
+    },
+    {
+      "id": "MAIN-FIXTURE-DIGESTS",
+      "title": "Read-only fixture digest checks on main",
+      "status": "re-run locally for this PR",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/percolator-crust",
+        "branch": "main",
+        "commit": "7da923d90b90f5f88b22db00044c1fce9f4c806b"
+      },
+      "checker": "python3 tools/gen_abi.py --check; python3 tools/check_op9_fixture.py --check; sha256sum -c tools/fixtures/SHA256SUMS (Python 3.13.5)",
+      "claim": "ABI fixture content regenerated in memory matches src/Abi.antt; the Vault Op 9 shared fixture digests and independent derivation agree; fixture SHA256SUMS verify.",
+      "independently_checked_here": "All three commands exited 0 locally; SHA256SUMS 3/3 OK.",
+      "not_run": [
+        "AnTT kernel check",
+        "Lean 4.36.0",
+        "runtime replay",
+        "exact-bytecode refinement",
+        "deployment"
+      ],
+      "limitations": [
+        "Model/output fixture agreement only."
+      ]
+    },
+    {
+      "id": "R17-01-DOC-ACCEPTANCE",
+      "title": "R17-01 documentation of assurance scope (accepted, documentation/provenance only)",
+      "status": "accepted in canonical ledger; unpaid",
+      "historical": false,
+      "tier": "a",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/737",
+        "commit": "92cbaa665a8548e1527cd43d98e20a29edcf2408",
+        "reconciliation": "https://github.com/Solizardking/Crust/pull/749"
+      },
+      "checker": "evidence/r17-01-assurance-scope/check_r17_01.py (document content assertions)",
+      "claim": "Ledger records scoped documentation acceptance at head 92cbaa66: 19/19 content assertions, 3/3 submitted hashes, 5/5 pinned source document hashes.",
+      "files": [
+        {
+          "path": "evidence/r17-01-assurance-scope/REPORT.md",
+          "sha256": "25fc5f2eb10e16485ad0ae735172958caf6c15f7d59394315eeea3e8d4d91633"
+        },
+        {
+          "path": "evidence/r17-01-assurance-scope/check_r17_01.py",
+          "sha256": "36c5e1b512cf7110614696cd89a894cd2b7dc660ad3ac58257208145898cdde8"
+        },
+        {
+          "path": "evidence/r17-01-assurance-scope/results.json",
+          "sha256": "a5cc629e70e85f83f0366de9d61b3c2551a0cf0822f613c1f5e6b07a498628c1"
+        }
+      ],
+      "independently_checked_here": "sha256sum -c SHA256SUMS 3/3 OK; the inspected checker re-run gave 19/19. The five pinned upstream source document hashes were not re-fetched in this run.",
+      "not_run": [
+        "build",
+        "runtime replay",
+        "scoped proof",
+        "Lean exact-ELF proof",
+        "deployment"
+      ],
+      "limitations": [
+        "Documentation and provenance only.",
+        "PR #737 is still open (unmerged) although the ledger records acceptance.",
+        "Acceptance is not payment."
+      ]
+    },
+    {
+      "id": "R17-04-RECEIPT-REPRO",
+      "title": "R17-04 neutral offline Crust receipt reproducibility (accepted)",
+      "status": "accepted and merged in #720; unpaid",
+      "historical": false,
+      "tier": "c",
+      "also_recorded_as": "d (independent offline replay recorded by the maintainer in the ledger note)",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/720",
+        "commit": "93443b1702b2a7d1cc893a3b1d3bb93dbccc9be8"
+      },
+      "checker": "crust program with Crust 223de3dc1fc7d01e616a9137ed03eb84e37797db, Z3 5.5.0, Python 3.12.3 (as recorded)",
+      "claim": "Fictional shelf-tally fixture: two clean runs proved 13/13 rules, byte-identical 2,176-byte ELF f42b9188...4d93; edited source and tampered receipt rejected.",
+      "files": [
+        {
+          "path": "research/round-17/r17-04-receipt-reproducibility/fictional_shelf_tally.crust",
+          "sha256": "6b1ae0227fe9634459abd57d9bae1962864c8e03ab928b886415b68c03d12a1a"
+        },
+        {
+          "path": "research/round-17/r17-04-receipt-reproducibility/fictional_shelf_tally.proof.json",
+          "sha256": "1156998ad9799cb395020a2bf05743bfed28f43558f7b0436fb04e383a4471a1"
+        },
+        {
+          "path": "research/round-17/r17-04-receipt-reproducibility/results.json",
+          "sha256": "484499f6c656eb13505227cea3107bc515da656e1d87217498c444ed2912c1c6"
+        }
+      ],
+      "independently_checked_here": "SHA-256 of the committed fixture source matches the recorded source_sha256. The Crust compile/prove replay was not re-run here.",
+      "not_run": [
+        "LiteSVM/Agave runtime replay",
+        "Lean 4.36.0 exact-ELF proof",
+        "deployment"
+      ],
+      "limitations": [
+        "Receipt JSON differs between runs only in its wall-clock seconds field, so the receipt file hash alone is not a reproducibility check.",
+        "Fictional fixture only; not runtime replay or exact-ELF proof."
+      ]
+    },
+    {
+      "id": "TOY-FICTIONAL-UNIT-CONSERVATION",
+      "title": "New fictional unit conservation receipt (this PR)",
+      "status": "new, local",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/percolator-crust",
+        "path": "examples/fictional-unit-conservation/receipt.json"
+      },
+      "checker": "examples/fictional-unit-conservation/generate_receipt.py version 1, CPython 3.13.5",
+      "claim": "Fictional units only: 4/4 applied moves conserve the total of 50 fictional units and stay within bounds; 3/3 refused steps refused for the stated reason.",
+      "independently_checked_here": "scripts/verify_evidence_index.py recomputes the sums from model.json with separate code and checks the artifact hash.",
+      "not_run": [
+        "Lean 4.36.0 kernel check",
+        "Z3 compiled-byte proof",
+        "LiteSVM/Agave runtime replay",
+        "exact-bytecode refinement",
+        "deployment"
+      ],
+      "limitations": [
+        "Finite execution, not a proof for all inputs.",
+        "Not independently reproduced by a third party."
+      ]
+    }
+  ],
+  "not_claimed": [
+    "No exact-bytecode refinement (tier e) result exists in this index.",
+    "No audit, affiliation, endorsement or production readiness.",
+    "No payment is recorded for any PL or R17 slot."
+  ]
+}

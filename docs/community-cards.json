@@ -1,0 +1,254 @@
+{
+  "schema": "percolator-crust/community-cards/v1",
+  "last_updated": "2026-12-26T16:55:08Z",
+  "source": {
+    "repo": "Solizardking/Crust",
+    "path": "bounties/ledger.json",
+    "commit": "6f581c7e8a914caabb8f51390d6be567597ff44c",
+    "sha256": "3a1b23fea5ffde1a2bb764b31852ff93ee3e81841097273884b567d73ffedfec",
+    "ledger_updated_at": "2026-12-26T16:55:08Z",
+    "url": "https://github.com/Solizardking/Crust/blob/main/bounties/ledger.json"
+  },
+  "ledger_totals": {
+    "slots": 126,
+    "accepted": 85,
+    "active": 27,
+    "open": 14,
+    "paid": 0,
+    "committed_sol": 31.5
+  },
+  "pl_r17_counts": {
+    "accepted": 6,
+    "active": 4
+  },
+  "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
+  "cards": [
+    {
+      "slot_id": "PL-01",
+      "track": "Percolator-Lean × Crust (round 6)",
+      "title": "Percolator-Lean × Crust: Crust Oracle freshness reference model",
+      "status": "active",
+      "stage": "activation_requested",
+      "acceptance": "not accepted",
+      "accepted_at": null,
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "caballian",
+      "reproducibility_tier": null,
+      "reproducibility_tier_label": "no accepted evidence yet",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/471"
+      }
+    },
+    {
+      "slot_id": "PL-02",
+      "track": "Percolator-Lean × Crust (round 6)",
+      "title": "Percolator-Lean × Crust: Abstract cumulative funding accounting",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
+      "acceptance": "accepted (scoped)",
+      "accepted_at": "2026-12-25T15:35:00Z",
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "cjc-0",
+      "reproducibility_tier": "a",
+      "reproducibility_tier_label": "(a) document/provenance check",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/471",
+        "submission_pr": "https://github.com/Solizardking/Crust/pull/493"
+      }
+    },
+    {
+      "slot_id": "PL-03",
+      "track": "Percolator-Lean × Crust (round 6)",
+      "title": "Percolator-Lean × Crust: Market liveness and keeper assumptions",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
+      "acceptance": "accepted (scoped)",
+      "accepted_at": "2026-12-25T21:13:21Z",
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "Yulius03",
+      "reproducibility_tier": "a",
+      "reproducibility_tier_label": "(a) document/provenance check",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/471",
+        "submission_pr": "https://github.com/Solizardking/Crust/pull/603"
+      }
+    },
+    {
+      "slot_id": "PL-04",
+      "track": "Percolator-Lean × Crust (round 6)",
+      "title": "Percolator-Lean × Crust: Reproducible toy kernel CU measurement",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
+      "acceptance": "accepted (scoped)",
+      "accepted_at": "2026-12-26T14:11:05Z",
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "honru09",
+      "reproducibility_tier": "c",
+      "reproducibility_tier_label": "(c) compiler/model conformance over fictional fixtures",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/471",
+        "submission_pr": "https://github.com/Solizardking/Crust/pull/663"
+      }
+    },
+    {
+      "slot_id": "PL-05",
+      "track": "Percolator-Lean × Crust (round 6)",
+      "title": "Percolator-Lean × Crust: PropAMM pricing arithmetic comparison",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
+      "acceptance": "accepted (scoped)",
+      "accepted_at": "2026-12-25T17:37:11Z",
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "Radz91",
+      "reproducibility_tier": "a",
+      "reproducibility_tier_label": "(a) document/provenance check",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/471",
+        "submission_pr": "https://github.com/Solizardking/Crust/pull/495"
+      }
+    },
+    {
+      "slot_id": "R17-01",
+      "track": "Round 17",
+      "title": "Round 17: documentation of assurance scope",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
+      "acceptance": "accepted (scoped)",
+      "accepted_at": "2026-12-26T16:50:15Z",
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "Yulius03",
+      "reproducibility_tier": "a",
+      "reproducibility_tier_label": "(a) document/provenance check",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/712",
+        "submission_pr": "https://github.com/Solizardking/Crust/pull/737"
+      }
+    },
+    {
+      "slot_id": "R17-02",
+      "track": "Round 17",
+      "title": "Round 17: checksum and version provenance table",
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "acceptance": "not accepted",
+      "accepted_at": null,
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "singohitam22",
+      "reproducibility_tier": null,
+      "reproducibility_tier_label": "no accepted evidence yet",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/713"
+      }
+    },
+    {
+      "slot_id": "R17-03",
+      "track": "Round 17",
+      "title": "Round 17: TCB evidence taxonomy glossary",
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "acceptance": "not accepted",
+      "accepted_at": null,
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "Ashlad77",
+      "reproducibility_tier": null,
+      "reproducibility_tier_label": "no accepted evidence yet",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/714"
+      }
+    },
+    {
+      "slot_id": "R17-04",
+      "track": "Round 17",
+      "title": "Round 17: neutral offline Crust receipt reproducibility",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
+      "acceptance": "accepted (scoped)",
+      "accepted_at": "2026-12-26T16:13:37Z",
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "GalleylaCryptoCurrancy",
+      "reproducibility_tier": "c",
+      "reproducibility_tier_label": "(c) compiler/model conformance over fictional fixtures",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/715",
+        "submission_pr": "https://github.com/Solizardking/Crust/pull/720"
+      }
+    },
+    {
+      "slot_id": "R17-05",
+      "track": "Round 17",
+      "title": "Round 17: cross-document consistency note",
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "acceptance": "not accepted",
+      "accepted_at": null,
+      "funding": "committed 0.25 SOL, unpaid, not escrowed",
+      "payment": "not paid",
+      "contributor_public_handle": "8408819-netizen",
+      "reproducibility_tier": null,
+      "reproducibility_tier_label": "no accepted evidence yet",
+      "links": {
+        "issue": "https://github.com/Solizardking/Crust/issues/716"
+      }
+    }
+  ],
+  "proposed_not_funded": [
+    {
+      "slot_id": "PL-06",
+      "issue": "https://github.com/Solizardking/Crust/issues/752",
+      "title": "Reward quiet-epoch clearing-price floor and reserve-rate convergence bounds",
+      "label": "proposed in Draft PR #758, not merged, not funded",
+      "funded": false
+    },
+    {
+      "slot_id": "PL-07",
+      "issue": "https://github.com/Solizardking/Crust/issues/753",
+      "title": "Core Cut Sides multi-step bystander contract and margin ceiling",
+      "label": "proposed in Draft PR #758, not merged, not funded",
+      "funded": false
+    },
+    {
+      "slot_id": "PL-08",
+      "issue": "https://github.com/Solizardking/Crust/issues/754",
+      "title": "Pages state that calls with too few accounts are refused",
+      "label": "proposed in Draft PR #758, not merged, not funded",
+      "funded": false
+    },
+    {
+      "slot_id": "PL-09",
+      "issue": "https://github.com/Solizardking/Crust/issues/755",
+      "title": "Core + LimitBook LimitBookWithCore maker bounds",
+      "label": "proposed in Draft PR #758, not merged, not funded",
+      "funded": false
+    },
+    {
+      "slot_id": "PL-10",
+      "issue": "https://github.com/Solizardking/Crust/issues/756",
+      "title": "InsuranceModule deposit floor rounding defensive patch",
+      "label": "proposed in Draft PR #758, not merged, not funded",
+      "funded": false
+    },
+    {
+      "slot_id": "PL-11",
+      "issue": "https://github.com/Solizardking/Crust/issues/757",
+      "title": "Core CreateMarket refuses rentTo == market (defensive patch)",
+      "label": "proposed in Draft PR #758, not merged, not funded",
+      "funded": false
+    }
+  ],
+  "notes": [
+    "Funding and payment are separate: committed rewards are unpaid and not escrowed.",
+    "Accepted is not paid. Claims go only through the automated claim portal.",
+    "Proposed slots are not funded until the proposal is merged and separately reviewed for scope.",
+    "A reproducibility tier describes the accepted evidence only; one tier does not imply another.",
+    "Independent research; not affiliated with or endorsed by Toly, Percolator or their maintainers; not an audit."
+  ]
+}
