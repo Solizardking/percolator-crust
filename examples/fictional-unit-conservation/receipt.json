@@ -1,0 +1,138 @@
+{
+  "artifact": {
+    "path": "examples/fictional-unit-conservation/model.json",
+    "sha256": "2d8f8691b0afcd07d7e8ec86dc1e3cf7f0f4d3e7ea1a5d399f31196580b92f00"
+  },
+  "checker": {
+    "name": "examples/fictional-unit-conservation/generate_receipt.py",
+    "runtime": "CPython",
+    "runtime_note": "The runtime version is informational and excluded from --check comparison only if it differs; see verify_evidence_index.py.",
+    "runtime_version_recorded": "3.13.5",
+    "version": "1"
+  },
+  "counts": {
+    "refusals_expected": 3,
+    "refusals_observed": 3,
+    "steps_applied": 4,
+    "steps_conserved": 4
+  },
+  "evidence_tier": "c",
+  "evidence_tier_label": "(c) compiler/model conformance over fictional fixtures",
+  "final_state": {
+    "alpha": 2,
+    "beta": 10,
+    "gamma": 38
+  },
+  "initial_total": 50,
+  "limitations": [
+    "Direct execution of a finite list of fictional steps; not a proof for all inputs.",
+    "Not independently reproduced by a third party.",
+    "Says nothing about any protocol, market, token or deployed program."
+  ],
+  "not_run": [
+    "Lean 4.36.0 kernel check",
+    "Z3 compiled-byte proof",
+    "LiteSVM/Agave runtime replay",
+    "exact-bytecode refinement",
+    "deployment"
+  ],
+  "receipt_id": "fictional-unit-conservation",
+  "refusals": [
+    {
+      "amount": 11,
+      "from": "beta",
+      "observed_reason": "insufficient fictional units",
+      "op": "move",
+      "reason": "insufficient fictional units",
+      "refused": true,
+      "to": "alpha"
+    },
+    {
+      "amount": -1,
+      "from": "alpha",
+      "observed_reason": "amount must be a non-negative integer",
+      "op": "move",
+      "reason": "amount must be a non-negative integer",
+      "refused": true,
+      "to": "beta"
+    },
+    {
+      "amount": 1,
+      "from": "alpha",
+      "observed_reason": "unknown account",
+      "op": "move",
+      "reason": "unknown account",
+      "refused": true,
+      "to": "delta"
+    }
+  ],
+  "result": "passed",
+  "schema": "percolator-crust/evidence-receipt/v1",
+  "scoped_claim": "For this fictional model only: every applied move keeps the sum of fictional units equal to the initial total, keeps every account between 0 and capacity, and each listed refused step is refused for the stated reason. Checked by direct execution of the listed steps in Python.",
+  "source_revision": {
+    "note": "Content-addressed by artifact.sha256; the containing commit is the PR head that carries this file.",
+    "repository": "Solizardking/percolator-crust"
+  },
+  "trace": [
+    {
+      "amount": 15,
+      "conserved": true,
+      "from": "alpha",
+      "non_negative": true,
+      "op": "move",
+      "state": {
+        "alpha": 25,
+        "beta": 17,
+        "gamma": 8
+      },
+      "step": 1,
+      "to": "beta",
+      "within_capacity": true
+    },
+    {
+      "amount": 7,
+      "conserved": true,
+      "from": "beta",
+      "non_negative": true,
+      "op": "move",
+      "state": {
+        "alpha": 25,
+        "beta": 10,
+        "gamma": 15
+      },
+      "step": 2,
+      "to": "gamma",
+      "within_capacity": true
+    },
+    {
+      "amount": 3,
+      "conserved": true,
+      "from": "gamma",
+      "non_negative": true,
+      "op": "move",
+      "state": {
+        "alpha": 28,
+        "beta": 10,
+        "gamma": 12
+      },
+      "step": 3,
+      "to": "alpha",
+      "within_capacity": true
+    },
+    {
+      "amount": 26,
+      "conserved": true,
+      "from": "alpha",
+      "non_negative": true,
+      "op": "move",
+      "state": {
+        "alpha": 2,
+        "beta": 10,
+        "gamma": 38
+      },
+      "step": 4,
+      "to": "gamma",
+      "within_capacity": true
+    }
+  ]
+}

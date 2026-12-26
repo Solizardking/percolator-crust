@@ -1,0 +1,60 @@
+{
+  "schema": "percolator-crust/fictional-unit-conservation/v1",
+  "description": "Fictional teaching model. Units are imaginary counters with no value. It does not model any protocol, market, token or deployed program.",
+  "unit_name": "fictional unit",
+  "accounts": {
+    "alpha": 40,
+    "beta": 2,
+    "gamma": 8
+  },
+  "capacity": 100,
+  "steps": [
+    {
+      "op": "move",
+      "from": "alpha",
+      "to": "beta",
+      "amount": 15
+    },
+    {
+      "op": "move",
+      "from": "beta",
+      "to": "gamma",
+      "amount": 7
+    },
+    {
+      "op": "move",
+      "from": "gamma",
+      "to": "alpha",
+      "amount": 3
+    },
+    {
+      "op": "move",
+      "from": "alpha",
+      "to": "gamma",
+      "amount": 26
+    }
+  ],
+  "refused_steps": [
+    {
+      "op": "move",
+      "from": "beta",
+      "to": "alpha",
+      "amount": 11,
+      "reason": "insufficient fictional units"
+    },
+    {
+      "op": "move",
+      "from": "alpha",
+      "to": "beta",
+      "amount": -1,
+      "reason": "amount must be a non-negative integer"
+    },
+    {
+      "op": "move",
+      "from": "alpha",
+      "to": "delta",
+      "amount": 1,
+      "reason": "unknown account"
+    }
+  ]
+}

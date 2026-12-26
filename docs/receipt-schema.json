@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Solizardking/percolator-crust/blob/main/docs/receipt-schema.json",
+  "title": "Percolator × Crust evidence receipt metadata (v1)",
+  "description": "Common metadata record for offline evidence receipts. A receipt records what was checked, by which checker, against which artifact. It is not an audit, and a result at one evidence tier does not imply a result at another tier.",
+  "type": "object",
+  "required": [
+    "schema",
+    "receipt_id",
+    "artifact",
+    "source_revision",
+    "checker",
+    "scoped_claim",
+    "evidence_tier",
+    "result",
+    "not_run",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "percolator-crust/evidence-receipt/v1"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "source_revision": {
+      "type": "object",
+      "required": [
+        "repository"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "checker": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "runtime"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "runtime_version_recorded": {
+          "type": "string"
+        }
+      }
+    },
+    "scoped_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_tier": {
+      "enum": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    "evidence_tier_label": {
+      "type": "string"
+    },
+    "result": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_run"
+      ]
+    },
+    "not_run": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "evidence_tiers": {
+      "a": "(a) document/provenance check",
+      "b": "(b) model theorem/kernel check",
+      "c": "(c) compiler/model conformance over fictional fixtures",
+      "d": "(d) independently reproduced evidence",
+      "e": "(e) exact-bytecode refinement"
+    }
+  }
+}
