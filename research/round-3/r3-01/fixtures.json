@@ -19,7 +19,9 @@
     "4": "market lacks units",
     "5": "issued total too small",
     "6": "overflow",
-    "7": "receiving ledger's own books refuse"
+    "7": "receiving ledger's own books refuse",
+    "8": "missing required signer (staged call model)",
+    "9": "re-entry refused (staged call model)"
   },
   "initial": [
     0,
@@ -408,11 +410,1064 @@
         }
       ],
       "note": "Start state breaks J (80 + 40 != 100). Returning 30 would make pool cash 110 > issued 100, which the pool's own guard refuses."
+    },
+    {
+      "id": "u64-max-boundary-conservation-and-subtraction-check",
+      "steps": [
+        {
+          "step": [
+            1,
+            18446744073709551614
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              18446744073709551614,
+              18446744073709551614,
+              0,
+              18446744073709551614
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            1,
+            1
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              18446744073709551615,
+              18446744073709551615,
+              0,
+              18446744073709551615
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            18446744073709551614
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              1,
+              18446744073709551615,
+              18446744073709551614,
+              18446744073709551615
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            2
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              1,
+              18446744073709551615,
+              18446744073709551614,
+              18446744073709551615
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            1
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              0,
+              18446744073709551615,
+              18446744073709551615,
+              18446744073709551615
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            1
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              0,
+              18446744073709551615,
+              18446744073709551615,
+              18446744073709551615
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            4,
+            18446744073709551615
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              18446744073709551615,
+              18446744073709551615,
+              0,
+              18446744073709551615
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            18446744073709551615
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "broken-joint-u64-overflow-all-fields-including-market-seen",
+      "start": [
+        18446744073709551605,
+        18446744073709551605,
+        0,
+        18446744073709551615
+      ],
+      "broken_start": true,
+      "note": "Reachable after depositing U64_MAX and running faulty withdraw kind 8 of 10. Regression test for G1: deposit of 1 must return error 6 instead of overflowing market_seen_issued.",
+      "steps": [
+        {
+          "step": [
+            1,
+            1
+          ],
+          "expect": {
+            "error": 6,
+            "state": [
+              18446744073709551605,
+              18446744073709551605,
+              0,
+              18446744073709551615
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        },
+        {
+          "step": [
+            1,
+            11
+          ],
+          "expect": {
+            "error": 6,
+            "state": [
+              18446744073709551605,
+              18446744073709551605,
+              0,
+              18446744073709551615
+            ],
+            "joint_ok": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "broken-joint-withdraw-enforces-market-note-withdraw-guard",
+      "start": [
+        60,
+        100,
+        40,
+        80
+      ],
+      "broken_start": true,
+      "note": "Regression test for G2: market_ledger.crust note_withdraw requires amount <= seen_issued - held (80 - 40 = 40). Withdrawing 50 must refuse with error 7 instead of breaking market_local_ok or underflowing u64.",
+      "steps": [
+        {
+          "step": [
+            2,
+            50
+          ],
+          "expect": {
+            "error": 7,
+            "state": [
+              60,
+              100,
+              40,
+              80
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            40
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              20,
+              60,
+              40,
+              40
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            1
+          ],
+          "expect": {
+            "error": 7,
+            "state": [
+              20,
+              60,
+              40,
+              40
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "broken-joint-withdraw-prevents-market-seen-u64-underflow",
+      "start": [
+        60,
+        100,
+        0,
+        20
+      ],
+      "broken_start": true,
+      "steps": [
+        {
+          "step": [
+            2,
+            50
+          ],
+          "expect": {
+            "error": 7,
+            "state": [
+              60,
+              100,
+              0,
+              20
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            20
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              40,
+              80,
+              0,
+              0
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "receiving-ledger-guard-pool-to-market-on-stale-copy",
+      "start": [
+        60,
+        100,
+        40,
+        50
+      ],
+      "broken_start": true,
+      "steps": [
+        {
+          "step": [
+            3,
+            20
+          ],
+          "expect": {
+            "error": 7,
+            "state": [
+              60,
+              100,
+              40,
+              50
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            10
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              50,
+              100,
+              50,
+              50
+            ],
+            "joint_ok": false,
+            "pool_local_ok": true,
+            "market_local_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "unknown-kinds-and-zero-amount-sweep",
+      "start": [
+        50,
+        80,
+        30,
+        80
+      ],
+      "steps": [
+        {
+          "step": [
+            0,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            9,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            10,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            11,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            12,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            42,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            255,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            18446744073709551615,
+            10
+          ],
+          "expect": {
+            "error": 1,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            2,
+            0
+          ],
+          "expect": {
+            "error": 2,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            4,
+            0
+          ],
+          "expect": {
+            "error": 2,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            6,
+            0
+          ],
+          "expect": {
+            "error": 2,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            7,
+            0
+          ],
+          "expect": {
+            "error": 2,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            8,
+            0
+          ],
+          "expect": {
+            "error": 2,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ]
+          }
+        },
+        {
+          "step": [
+            5,
+            18446744073709551615
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              50,
+              80,
+              30,
+              80
+            ],
+            "joint_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "reordered-steps-refused-and-preserve-joint",
+      "steps": [
+        {
+          "step": [
+            2,
+            50
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            4,
+            30
+          ],
+          "expect": {
+            "error": 4,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            30
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            1,
+            50
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              50,
+              50,
+              0,
+              50
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            30
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              20,
+              50,
+              30,
+              50
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            50
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              20,
+              50,
+              30,
+              50
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            4,
+            30
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              50,
+              50,
+              0,
+              50
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            50
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicated-replay-steps-refused-atomically",
+      "steps": [
+        {
+          "step": [
+            1,
+            75
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              75,
+              75,
+              0,
+              75
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            75
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              0,
+              75,
+              75,
+              75
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            3,
+            75
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              0,
+              75,
+              75,
+              75
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            4,
+            75
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              75,
+              75,
+              0,
+              75
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            4,
+            75
+          ],
+          "expect": {
+            "error": 4,
+            "state": [
+              75,
+              75,
+              0,
+              75
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            75
+          ],
+          "expect": {
+            "error": 0,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        },
+        {
+          "step": [
+            2,
+            75
+          ],
+          "expect": {
+            "error": 3,
+            "state": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "joint_ok": true
+          }
+        }
+      ]
     }
   ],
   "bounded_exploration": {
     "note": "Breadth-first enumeration of every state reachable from the initial state by permitted steps of kinds 1-5 with amounts 1..max_amount, while every field stays <= max_value. Exhaustive only inside these bounds.",
     "max_value": 6,
     "max_amount": 3
-  }
+  },
+  "staged_call_fixtures": [
+    {
+      "id": "missing-signer-refused",
+      "kind": 1,
+      "amount": 50,
+      "signer_ok": 0,
+      "reentry_depth": 0,
+      "start": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect_error": 8,
+      "expect_state": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "stranger-needs-no-ledger-signer",
+      "kind": 5,
+      "amount": 99,
+      "signer_ok": 0,
+      "reentry_depth": 0,
+      "start": [
+        40,
+        100,
+        60,
+        100
+      ],
+      "expect_error": 0,
+      "expect_state": [
+        40,
+        100,
+        60,
+        100
+      ]
+    },
+    {
+      "id": "reentry-depth-1-refused",
+      "kind": 3,
+      "amount": 10,
+      "signer_ok": 1,
+      "reentry_depth": 1,
+      "start": [
+        40,
+        100,
+        60,
+        100
+      ],
+      "expect_error": 9,
+      "expect_state": [
+        40,
+        100,
+        60,
+        100
+      ]
+    },
+    {
+      "id": "reentry-on-stranger-also-refused",
+      "kind": 5,
+      "amount": 0,
+      "signer_ok": 1,
+      "reentry_depth": 2,
+      "start": [
+        40,
+        100,
+        60,
+        100
+      ],
+      "expect_error": 9,
+      "expect_state": [
+        40,
+        100,
+        60,
+        100
+      ]
+    },
+    {
+      "id": "callee-refusal-rolls-back-caller-debit",
+      "kind": 3,
+      "amount": 20,
+      "signer_ok": 1,
+      "reentry_depth": 0,
+      "start": [
+        60,
+        100,
+        40,
+        50
+      ],
+      "expect_error": 7,
+      "expect_state": [
+        60,
+        100,
+        40,
+        50
+      ]
+    },
+    {
+      "id": "callee-withdraw-guard-rolls-back-pool-withdraw",
+      "kind": 2,
+      "amount": 50,
+      "signer_ok": 1,
+      "reentry_depth": 0,
+      "start": [
+        60,
+        100,
+        40,
+        80
+      ],
+      "expect_error": 7,
+      "expect_state": [
+        60,
+        100,
+        40,
+        80
+      ]
+    },
+    {
+      "id": "authorized-staged-lend-commits",
+      "kind": 3,
+      "amount": 25,
+      "signer_ok": 1,
+      "reentry_depth": 0,
+      "start": [
+        60,
+        100,
+        40,
+        100
+      ],
+      "expect_error": 0,
+      "expect_state": [
+        35,
+        100,
+        65,
+        100
+      ]
+    }
+  ],
+  "secondary_bounded_exploration": {
+    "note": "Wider bounded exhaustive enumeration of every state reachable from [0,0,0,0] by permitted steps 1..5 with amounts 1..5 while every field stays <= 12.",
+    "max_value": 12,
+    "max_amount": 5
+  },
+  "ext_fault_kinds": {
+    "1": "faulty: uncoordinated pool deposit without updating the market's issued copy",
+    "2": "faulty: unbacked market credit without debiting pool cash",
+    "3": "faulty: partial rollback on callee refusal (pool debits cash when market refuses)"
+  },
+  "ext_fault_fixtures": [
+    {
+      "id": "ext-fault-1-uncoordinated-deposit",
+      "fkind": 1,
+      "amount": 25,
+      "start": [
+        60,
+        100,
+        40,
+        100
+      ],
+      "expect_error": 0,
+      "expect_state": [
+        85,
+        125,
+        40,
+        100
+      ],
+      "joint_ok": false,
+      "pool_local_ok": true,
+      "market_local_ok": true
+    },
+    {
+      "id": "ext-fault-2-unbacked-market-credit",
+      "fkind": 2,
+      "amount": 30,
+      "start": [
+        60,
+        100,
+        40,
+        100
+      ],
+      "expect_error": 0,
+      "expect_state": [
+        60,
+        100,
+        70,
+        100
+      ],
+      "joint_ok": false,
+      "pool_local_ok": true,
+      "market_local_ok": true
+    },
+    {
+      "id": "ext-fault-3-partial-rollback-on-callee-refusal",
+      "fkind": 3,
+      "amount": 20,
+      "start": [
+        60,
+        100,
+        40,
+        50
+      ],
+      "expect_error": 0,
+      "expect_state": [
+        40,
+        100,
+        40,
+        50
+      ],
+      "joint_ok": false,
+      "pool_local_ok": true,
+      "market_local_ok": true
+    },
+    {
+      "id": "ext-fault-unknown-fkind-refused",
+      "fkind": 4,
+      "amount": 10,
+      "start": [
+        60,
+        100,
+        40,
+        100
+      ],
+      "expect_error": 1,
+      "expect_state": [
+        60,
+        100,
+        40,
+        100
+      ],
+      "joint_ok": true,
+      "pool_local_ok": true,
+      "market_local_ok": true
+    }
+  ]
 }

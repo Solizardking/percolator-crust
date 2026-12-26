@@ -1,54 +1,35 @@
 # R3-01 — Comparison with aeyakovenko/lean-svm#248
 
-**Status: proposed research — not funded/activated.**
-
-Source: [lean-svm#248 "One invariant over two programs"](https://github.com/aeyakovenko/lean-svm/issues/248),
-by aeyakovenko, opened 2026-12-24. Summarized in our own words; the issue text is the authority.
+Source (read-only context): [aeyakovenko/lean-svm#248 "One invariant over two programs"](https://github.com/aeyakovenko/lean-svm/issues/248),
+opened 2026-12-24. Summarized in our own words; the upstream issue text is the authority, and no
+upstream endorsement or contribution is claimed.
 
 ## What the upstream issue asks for
 
-- An invariant that speaks of the accounts of two programs (for example a pool of one program and the
-  market paired with it in another) has no rule in the Lean-SVM SDK. `EntryStep` and `HistoryPath`
-  describe one deployment, and every other program is a stranger in them.
-- The removed `DslCalleeComp` had one theorem, `twoProg_trace_preserves_joint`, for its own contract
-  type with calls to the second program built in. No program used it, and it went with the old handler
-  forms (#210).
-- Percolator currently writes its own two-deployment steps by hand: `CoreRuns`/`Step` in
-  `Percolator/Insurance/Audit/ShareValue.lean` (programs that call each other) and
-  `Strangers`/`JoinedStep` in `Percolator/Incentives/Audit/History.lean` (programs that do not).
-- Proposed SDK rule: one step for any two deployments, with the signer rule and the rule against
-  entering a program twice, and one induction rule. Three cases are left to the program: an instruction
-  of A together with the instructions of B that its calls ran, the same the other way round, and a third
-  program. Programs that do not call each other are the simple case.
-- Done when both Percolator pages use the SDK rule and their own steps are gone.
+- An SDK-level rule in Lean-SVM for an invariant spanning accounts of **any two deployments** (e.g., a
+  pool program and a paired market program), incorporating the signer rule, the no-reentry rule
+  (not entering a program twice), and a single trace induction theorem reducing preservation to three
+  cases: program A with the B calls it ran, program B with the A calls it ran, and a stranger third program.
 
-## What this Crust model provides
+## What this R3-01 synthetic package provides (and does not provide)
 
-| Question | Upstream #248 goal | This R3-01 model |
+| Dimension | Upstream `lean-svm#248` goal | `R3-01` synthetic reference (`v2`) |
 | --- | --- | --- |
-| Scope | A general rule for any two deployments | One fixed pair of synthetic ledgers |
-| Level | Lean theorems about Lean-SVM steps and traces | Crust functions over `u64`, checked by finite replay and bounded enumeration; Z3 proofs only of each ledger's own rules |
-| Calls between programs | Modeled: A's instruction with the B instructions its calls ran | Not modeled. The coordinated step is one atomic function (Crust cannot call other programs) |
-| Signer rule | Part of the proposed SDK rule | Not modeled |
-| Entering a program twice | Part of the proposed SDK rule | Not modeled |
-| Third program | A case left to the program | Kind 5, an identity step (assumption 3) |
-| Programs that do not call each other | The simple case | Kinds 1, 2 and 5 are independent ledger steps; kinds 3 and 4 are coordinated |
-| Induction | One induction rule | None. Preservation is checked on fixtures and within bounds only |
-| Single vs joint evidence | Not separated in the issue | Separated: local Z3 proofs, and joint replay showing local checks can all hold while `J` fails |
+| Scope | General SDK theorem for any two Lean-SVM deployments | One fixed synthetic pair (`Pool`, `Market`) over four `u64` scalars |
+| Cross-program calls (CPI) | Modeled over real Lean-SVM call trees | **Not supported in Crust `program` syntax**; modeled in Crust functions (`step_*` atomic & `staged_step_*` caller $ightarrow$ callee rollback) |
+| Signer & no-reentry rules | Part of the Lean-SVM SDK step hypothesis | Modeled explicitly as function-layer guards in `staged_step_*` (`error 8` missing signer, `error 9` `reentry_depth > 0`) |
+| Third / stranger program | Explicit third case in the induction rule | `kind == 5` identity transition (requires no ledger signer, leaves all four fields unchanged) |
+| Broken-joint local guards | Each deployment enforces its own runtime checks | Both `pool_ledger` and `market_ledger` local guards enforced across `kinds 1..4` (closing baseline gaps G1 on `kind 1` and G2 on `kind 2`) |
+| Arbitrary-trace induction | General Lean-SVM trace theorem | `JointInvariantProof.lean` (Lean `4.36.0`, standard axioms only) proves arbitrary-length trace preservation **for the synthetic 4-field `u64` transcription only** |
+| Bytecode verification | N/A (Lean-SVM DSL / semantics level) | Z3 proves `10/10` (`pool_ledger.so`) and `9/9` (`market_ledger.so`) local rules on standalone compiled sBPF bytes |
+| Local-vs-joint gap | Motivation for two-program invariants | Demonstrated constructively across `138` (`kinds 6..8` at `(6,3)`), `130` (`fkind 1..2` at `(6,3)`), and `840` (`kinds 6..8` at `(12,5)`) faulty transitions where both local invariants hold while `J(S)` breaks |
 
-## Evidence boundaries
+## Remaining capability boundaries (kept explicit)
 
-- Established here: for the synthetic model, the listed fixtures behave as written; within the stated
-  bounds every permitted transition kept `J`; faulty single-sided steps break `J` while both local
-  checks stay true; each ledger program's written rules are proved on its compiled bytes.
-- Not established here: any theorem about two deployments in general, any theorem about upstream
-  programs, anything about CPI, signers or reentrancy, and any inductive result.
-
-## Gaps to close for a stronger independent reference
-
-1. A machine-checked inductive preservation proof of `J` for the synthetic model (for example in Lean
-   4.36.0), over traces of arbitrary length.
-2. An explicit model of a call from one ledger to the other, including failure of the callee and
-   rollback, once a supported Crust construct exists, or in a separate Lean model.
-3. Signer and re-entry conditions stated as assumptions or modeled explicitly.
-4. Independent reviewer rerun from a clean checkout.
+1. **Multi-program sBPF / CPI gap**: Crust `program` syntax still compiles and proves one standalone
+   program per file without CPI (`docs/write-a-program.md`). Bridging `JointInvariantProof.lean` and
+   `joint_model.crust` to compiled multi-program sBPF execution would require first-class CPI call and
+   rollback semantics in Crust's program prover.
+2. **Synthetic model vs general SDK**: `JointInvariantProof.lean` proves induction for this concrete
+   4-scalar transition system, not a parametric SDK rule quantified over arbitrary Solana programs,
+   account serialization layouts, or runtime invoke stacks.

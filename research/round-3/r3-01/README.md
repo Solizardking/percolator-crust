@@ -135,3 +135,54 @@ Two reruns produced byte-identical receipts (SHA-256
 Prepared with an AI coding assistant (Grok Bot) at the owner's request on 2026-12-24. The assistant
 wrote the model, fixtures, runner and documentation and ran the commands recorded here. A human owner
 review and an independent reviewer rerun are still required before any claim is promoted.
+
+---
+
+## R3-01 submission addendum (`0dd4cd53705a`)
+
+The baseline sections above are kept intact from `661d3f23311dca4cea9a55fc648db2b30b1997d4` so the
+original design, commands, and baseline receipt (`SHA-256 c93a04beee5daa1e5d9fb903d4af00c1dcea82fdc9dbf626ea71180c5a5413d4`)
+remain easy to follow. The `0dd4cd53705a` submission extends that baseline offline without altering
+`pool_ledger.crust` or `market_ledger.crust`:
+
+- **Clean-room baseline rerun (`661d3f23` + Crust `c8009ac2` + `z3-solver 5.5.0`)**: Two back-to-back
+  reruns matched byte-for-byte (`b07a253b87c4d820e109c120349c8ce1b799f2ec26a7cbe374eaa745d63c492f`).
+  Every source hash, compiled ELF hash (`pool_ledger.so` `10/10` proved, `market_ledger.so` `9/9`
+  proved), `20/20` fixture steps, and `(6, 3)` bounded counts matched the recorded baseline; only
+  the host Python version string differed. In `v2`, `run_r3_01.py` records `"python_minimum": "3.10"`
+  and normalizes LF line endings for cross-platform byte-identical receipts.
+- **Broken-joint local-guard parity fixes (`joint_model.crust`)**:
+  - **G1 (`kind == 1` deposit)**: checks `market_seen_issued > U64_MAX - amount` (`error = 6`) so
+    desynchronized states with stale `market_seen_issued` cannot overflow `u64`.
+  - **G2 (`kind == 2` withdraw)**: checks `market_held > market_seen_issued` and
+    `amount > market_seen_issued - market_held` (`error = 7`) to match `market_ledger.crust`
+    `note_withdraw`. Both guards are conservative on all states satisfying `J(S)`.
+- **Additional files and checks**:
+  - `JointInvariantProof.lean`: standalone Lean `4.36.0` proof over the synthetic 4-field `u64`
+    transition model (`R301JointModel.initial_trace_preserves_joint`,
+    `broken_joint_withdraw_preserves_market_local`, `local_checks_do_not_imply_joint`), no `sorry`,
+    standard axioms only.
+  - `joint_model.crust`, `fixtures.json`, `run_r3_01.py`: extended with `ext_fault_*` (`fkind 1..3`),
+    `staged_step_*` (signer, no-reentry, callee-failure rollback), `15` primary traces (`66` steps),
+    `(6, 3)` and `(12, 5)` bounded enumerations, reordering/duplication sweep, and a 6-fault mutation
+    self-test (`34,426` calls agreed across Crust interpreter, generated Python, and oracle).
+  - `receipts/r3-01-receipt.json`: deterministic v2 receipt (`SHA-256 3982f1b24fd8fc8cb1970cdcfbbe03cda2f5d7afda7c776e98b1aefd863e3855`).
+  - `COMPARISON.md`: updated guarantee matrix, evidence tier separation, and gaps vs `lean-svm#248`.
+
+### Rerun checks for `0dd4cd53705a`
+
+```sh
+# Full deterministic receipt (Python 3.10+, Crust c8009ac2, z3-solver 5.5.0):
+python3 research/round-3/r3-01/run_r3_01.py --crust-home /tmp/crust-r3 > /tmp/r3-01-receipt.json
+diff -u research/round-3/r3-01/receipts/r3-01-receipt.json /tmp/r3-01-receipt.json
+
+# Optional Lean 4.36.0 proof check (synthetic transcription only):
+lean research/round-3/r3-01/JointInvariantProof.lean
+```
+
+### Additional AI contribution disclosure
+
+The `0dd4cd53705a` clean-room reproduction, G1/G2 guard fixes, extended fixtures/runner, v2 receipt,
+and `JointInvariantProof.lean` were prepared by `@devtino2605` with AI coding assistance (Gemini) for
+Round 3 slot `R3-01`. Scope remains strictly offline and synthetic (not an exact-ELF proof, not an
+audit, and not a statement about deployed programs or upstream Lean-SVM).
