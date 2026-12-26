@@ -238,8 +238,10 @@ def build_passport(bundle: Path, repo: Path, crust_src: Path) -> dict:
 
     def timing_free_art(role, rel, note):
         path = bundle / rel
-        return {"role": role, "path": rel, "sha256": timing_free_sha256(path),
-                "bytes": path.stat().st_size, "hash_mode": "timing_free_canonical_json", "note": note}
+        # bytes counts the timing-free canonical JSON, so host timings cannot change it
+        canon = canonical_bytes(strip_timings(json.loads(path.read_text())))
+        return {"role": role, "path": rel, "sha256": sha256_bytes(canon),
+                "bytes": len(canon), "hash_mode": "timing_free_canonical_json", "note": note}
 
     def art(role, rel, note=None, canonical=None):
         path = bundle / rel
@@ -374,7 +376,9 @@ def verify(passport_path: Path, bundle: Path | None, crust_src: Path | None) -> 
             continue
         got = sha256_file(path)
         if art.get("hash_mode") == "timing_free_canonical_json":
-            pass
+            if len(canonical_bytes(strip_timings(json.loads(path.read_text())))) != art["bytes"]:
+                ok = False
+                out.append(f"FAIL timing-free size mismatch {art['path']}")
         elif got != art["sha256"]:
             ok = False
             out.append(f"FAIL hash mismatch {art['path']}: recorded {art['sha256']} got {got}")
