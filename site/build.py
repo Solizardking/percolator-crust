@@ -12,6 +12,9 @@ import sys
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fellowship  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site/index.html"
 REPO = "https://github.com/Solizardking/percolator-crust"
@@ -87,7 +90,7 @@ ul,ol{padding-left:24px}li{margin:6px 0;max-width:76ch}ol.rules{margin-top:0;col
 .half{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:linear-gradient(90deg,#e76624 50%,#338ced 50%)}.dim{opacity:.36}
 footer{font-size:14px;color:var(--muted);padding-top:24px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}.card,section{padding:16px}.two{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}ol.rules{columns:1}}
-"""
+""" + fellowship.STYLE
 
 
 def page():
@@ -98,8 +101,8 @@ def page():
         ("Full exit example", "8,000")))
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Percolator × Crust: withdrawal rules proved in Lean, reproduced by outside testers, and one rule measured in Crust and Lean."><title>Percolator × Crust | Research Lab</title><style>{STYLE}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="o" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".2" fill="#465063"/></pattern><pattern id="w" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".4" fill="#f2f5fb"/></pattern></defs></svg>
-<main><header><div class="mark">Crust / Percolator</div><div class="chip">Research preview, local evidence</div></header>
-<h1>Percolator<span> × Crust</span></h1>
+<main>{fellowship.fellowship_block()}<header id="lab"><div class="mark">Crust / Percolator</div><div class="chip">Research preview, local evidence</div></header>
+<h2 class="lab-title">Percolator<span> × Crust</span></h2>
 <p class="lead">Can you trust a vault withdrawal? We write the rules down, prove them, run them against Percolator’s own code, and say what is still open.</p>
 <div class="cards"><div class="card"><strong>{len(RULES)} of {len(RULES)}</strong><small>withdrawal rules proved, about a Lean model</small></div><div class="card"><strong>2</strong><small>outside testers reproduced the check, on macOS and Windows</small></div><div class="card"><strong>5,037</strong><small>runs of Percolator’s compiled programs in a local Solana VM</small></div></div>
 
