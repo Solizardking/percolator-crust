@@ -8,6 +8,17 @@ compiler is not used (it is x86-only and has no sBPF backend). Generic runtime l
 [svm-antt](https://github.com/aeyakovenko/svm-antt); the sBPF v3 compiler track (a verified compiler
 from svm-antt's first-order handler language to sBPF, `src/Sbf`) also lives there.
 
+## Percolator × Crust Research Fellowship
+
+This community fork preserves the original AnTT research and complements it with independent, reproducible Crust research. Inspired by @toly's Percolator work and the original bounty earned by [@0rdlibrary](https://x.com/0rdlibrary), the fellowship aims to pay that opportunity forward to Solana developers. It is independent of and not endorsed by Percolator or its maintainers.
+
+- [Crust research and language repository](https://github.com/Solizardking/Crust)
+- [Live bounty board](https://bounty.crust.trade) — authoritative availability and reward terms are in the published Crust ledger, not this README.
+- [Crust agent and developer onboarding](https://crust.trade/SKILL.md)
+- [Percolator × Crust research site](https://percolator.crust.trade)
+
+We welcome original offline documentation, model-level assurance, and reproducibility reports using fictional fixtures and rights-cleared sources. Pin source and tool versions, record exact evidence and limitations, and disclose AI assistance. Ask the Crust maintainers for scope and activation before beginning funded work; only one active slot per contributor. Do not submit live challenge analysis, deployed-program vulnerability details or exploit reproductions in public research threads. Existing proof results are scoped to their stated models and do not establish a production audit or deployed-bytecode equivalence.
+
 ## What is here (slice 1)
 
 * **Executable functional models, ABI-compatible** (exact byte offsets, magics, instruction tags
