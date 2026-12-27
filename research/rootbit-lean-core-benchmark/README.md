@@ -39,3 +39,7 @@ Status: benchmark target documentation only; full matched Crust candidate and me
 ## First neutral compiler experiment
 
 [Source](neutral-fixture/units.crust) / [replay](neutral-fixture/replay.py) / [receipt](neutral-fixture/receipt.json). Fictional inventory allocation and release, not a port of Lean Core. Default ELF 1,008 B; optimized ELF 920 B (8.73% smaller). Static longest-path estimate 54 → 49 (9.26% lower), shortest path 6 unchanged. Two local runs reproduced identical JSON. Compiler SHA is pinned in the receipt. Run `python3 research/rootbit-lean-core-benchmark/neutral-fixture/replay.py /path/to/Crust`. LiteSVM and Z3 were unavailable, so actual CU, runtime parity and formal proof were not measured. No claim of a Rootbit head-to-head win.
+
+## Independent review update (Dec 27)
+
+At head `0611d7013d755a952b0c61f9e16afe4d0a45bec5`, an independent reviewer freshly rebuilt both exact ELFs and checked all receipt fields. Concrete modeled sBPF replay: 5,052 ordinary fictional inventory cases per build (10,104 total), zero mismatches versus a separate integer oracle. Z3 5.5.0 with the pinned Crust compiler verified scoped byte equivalence and 6/6 written rules per build, 84 total symbolic paths / 970 queries. Trust boundary: Crust's sBPF model, Z3, modeled input layout and runtime rollback. No actual LiteSVM or loader execution, runtime CU, or Rootbit comparison. This review summary does not replace the original compile-only receipt; a separate independently generated runtime receipt remains required.
