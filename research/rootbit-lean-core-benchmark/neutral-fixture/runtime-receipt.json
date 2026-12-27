@@ -1,0 +1,618 @@
+{
+  "baseline_replay": "replay.py output reproduced the committed receipt.json field-for-field (identical JSON) before measurement",
+  "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+  "litesvm_execution": {
+    "builds": {
+      "optimized": {
+        "cases": [
+          {
+            "allocated": 3,
+            "allocated_after": 10,
+            "capacity": 10,
+            "case": "allocate exact remainder",
+            "cu": 40,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 7
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 7,
+            "capacity": 10,
+            "case": "allocate partial",
+            "cu": 40,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 4
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "allocate over remainder -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 8
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "allocate zero -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 0
+          },
+          {
+            "allocated": 10,
+            "allocated_after": 10,
+            "capacity": 10,
+            "case": "allocate when full -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 0,
+            "case": "allocate into zero capacity -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 0,
+            "case": "allocate zero into zero capacity -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 0
+          },
+          {
+            "allocated": 9,
+            "allocated_after": 9,
+            "capacity": 5,
+            "case": "invariant-broken state (allocated>capacity) -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 100,
+            "capacity": 100,
+            "case": "allocate entire capacity",
+            "cu": 40,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 100
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 100,
+            "case": "allocate capacity+1 -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 101
+          },
+          {
+            "allocated": 18446744073709551614,
+            "allocated_after": 18446744073709551615,
+            "capacity": 18446744073709551615,
+            "case": "allocate near u64 max",
+            "cu": 40,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 1
+          },
+          {
+            "allocated": 18446744073709551614,
+            "allocated_after": 18446744073709551614,
+            "capacity": 18446744073709551615,
+            "case": "allocate past u64-max capacity -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 2
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 18446744073709551615,
+            "capacity": 18446744073709551615,
+            "case": "allocate full u64-max capacity",
+            "cu": 40,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 18446744073709551615
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 0,
+            "capacity": 10,
+            "case": "release all allocated",
+            "cu": 49,
+            "op": "release",
+            "parity": true,
+            "success": true,
+            "units": 7
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 4,
+            "capacity": 10,
+            "case": "release partial",
+            "cu": 49,
+            "op": "release",
+            "parity": true,
+            "success": true,
+            "units": 3
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 7,
+            "capacity": 10,
+            "case": "release more than allocated -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 8
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 7,
+            "capacity": 10,
+            "case": "release zero -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 0
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 10,
+            "case": "release from empty -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 9,
+            "allocated_after": 9,
+            "capacity": 5,
+            "case": "invariant-broken state release -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 18446744073709551615,
+            "allocated_after": 0,
+            "capacity": 18446744073709551615,
+            "case": "release full u64-max allocation",
+            "cu": 49,
+            "op": "release",
+            "parity": true,
+            "success": true,
+            "units": 18446744073709551615
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "wrong instruction discriminator",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "truncated instruction data (tag only, no arg)",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          }
+        ],
+        "cases_run": 22,
+        "cu_by_instruction_success": {
+          "allocate": [
+            40
+          ],
+          "release": [
+            49
+          ]
+        },
+        "elf_bytes": 920,
+        "elf_sha256": "ae703e313f507e341abbbf1da9fa661daaed7bfcd8ffc2aabde34b9233e43d51",
+        "mismatches": 0
+      },
+      "plain": {
+        "cases": [
+          {
+            "allocated": 3,
+            "allocated_after": 10,
+            "capacity": 10,
+            "case": "allocate exact remainder",
+            "cu": 46,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 7
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 7,
+            "capacity": 10,
+            "case": "allocate partial",
+            "cu": 46,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 4
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "allocate over remainder -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 8
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "allocate zero -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 0
+          },
+          {
+            "allocated": 10,
+            "allocated_after": 10,
+            "capacity": 10,
+            "case": "allocate when full -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 0,
+            "case": "allocate into zero capacity -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 0,
+            "case": "allocate zero into zero capacity -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 0
+          },
+          {
+            "allocated": 9,
+            "allocated_after": 9,
+            "capacity": 5,
+            "case": "invariant-broken state (allocated>capacity) -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 100,
+            "capacity": 100,
+            "case": "allocate entire capacity",
+            "cu": 46,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 100
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 100,
+            "case": "allocate capacity+1 -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 101
+          },
+          {
+            "allocated": 18446744073709551614,
+            "allocated_after": 18446744073709551615,
+            "capacity": 18446744073709551615,
+            "case": "allocate near u64 max",
+            "cu": 46,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 1
+          },
+          {
+            "allocated": 18446744073709551614,
+            "allocated_after": 18446744073709551614,
+            "capacity": 18446744073709551615,
+            "case": "allocate past u64-max capacity -> reject",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 2
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 18446744073709551615,
+            "capacity": 18446744073709551615,
+            "case": "allocate full u64-max capacity",
+            "cu": 46,
+            "op": "allocate",
+            "parity": true,
+            "success": true,
+            "units": 18446744073709551615
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 0,
+            "capacity": 10,
+            "case": "release all allocated",
+            "cu": 54,
+            "op": "release",
+            "parity": true,
+            "success": true,
+            "units": 7
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 4,
+            "capacity": 10,
+            "case": "release partial",
+            "cu": 54,
+            "op": "release",
+            "parity": true,
+            "success": true,
+            "units": 3
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 7,
+            "capacity": 10,
+            "case": "release more than allocated -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 8
+          },
+          {
+            "allocated": 7,
+            "allocated_after": 7,
+            "capacity": 10,
+            "case": "release zero -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 0
+          },
+          {
+            "allocated": 0,
+            "allocated_after": 0,
+            "capacity": 10,
+            "case": "release from empty -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 9,
+            "allocated_after": 9,
+            "capacity": 5,
+            "case": "invariant-broken state release -> reject",
+            "cu": null,
+            "op": "release",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 18446744073709551615,
+            "allocated_after": 0,
+            "capacity": 18446744073709551615,
+            "case": "release full u64-max allocation",
+            "cu": 54,
+            "op": "release",
+            "parity": true,
+            "success": true,
+            "units": 18446744073709551615
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "wrong instruction discriminator",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          },
+          {
+            "allocated": 3,
+            "allocated_after": 3,
+            "capacity": 10,
+            "case": "truncated instruction data (tag only, no arg)",
+            "cu": null,
+            "op": "allocate",
+            "parity": true,
+            "success": false,
+            "units": 1
+          }
+        ],
+        "cases_run": 22,
+        "cu_by_instruction_success": {
+          "allocate": [
+            46
+          ],
+          "release": [
+            54
+          ]
+        },
+        "elf_bytes": 1008,
+        "elf_sha256": "d35057504cbe4b060bb1000e7663286961347298e9f81d4e7e1f88b4c3625672",
+        "mismatches": 0
+      }
+    },
+    "failed_transaction_cu": "not exposed by the solders LiteSVM binding for failed transactions; failures verified by transaction error + unchanged account state",
+    "oracle": "independent integer model written directly from units.crust requires/ensures (see litesvm_replay.py)",
+    "parity": "success/failure, post-state allocated, capacity unchanged, and state-untouched-on-failure all compared per case"
+  },
+  "pr_head": "139dc1010074664edc839147a62745804b479c56",
+  "rootbit_comparable": false,
+  "schema": "crust/neutral-allocation-runtime/v1",
+  "scope": "fictional inventory; independent LiteSVM execution + Z3 model check of PR #42 neutral fixture",
+  "source_sha256": "20726577fb0a5cf9f1d6f71d52d4edcabb59667d9ef924fda727ff4266e2d5d7",
+  "static_vs_measured": {
+    "note": "measured maximum equals the static longest-path estimate on the release path for both builds; allocate measures below it",
+    "optimized": {
+      "measured_success_cu": {
+        "allocate": 40,
+        "release": 49
+      },
+      "static_max": 49,
+      "static_min": 6
+    },
+    "plain": {
+      "measured_success_cu": {
+        "allocate": 46,
+        "release": 54
+      },
+      "static_max": 54,
+      "static_min": 6
+    }
+  },
+  "tools": {
+    "litesvm": "engine bundled in solders 0.29.0; embedded crate source paths identify it as litesvm 0.15.2 (NOT 0.18.4 - see note)",
+    "litesvm_note": "The requested LiteSVM 0.18.4 pin could not be used: no Rust toolchain on this host and no Python binding of that version; the Crust repo's own replay lanes pin solders 0.29.0, whose bundled LiteSVM crate is 0.15.2 per embedded registry paths in solders.abi3.so. CU below is real execution data from that engine.",
+    "python": "3.12.3",
+    "solders": "0.29.0",
+    "z3": "5.5.0"
+  },
+  "z3_model_check": {
+    "checker": "z3_model_check.py",
+    "properties": [
+      {
+        "property": "allocate ensure: allocated' = allocated + units, capacity unchanged",
+        "result": "holds"
+      },
+      {
+        "property": "allocate preserves invariant: allocated' <= capacity",
+        "result": "holds"
+      },
+      {
+        "property": "allocate cannot succeed with units = 0",
+        "result": "holds"
+      },
+      {
+        "property": "allocate cannot succeed with units > capacity - allocated (allocated <= capacity)",
+        "result": "holds"
+      },
+      {
+        "property": "allocate cannot succeed from a state with allocated > capacity",
+        "result": "holds"
+      },
+      {
+        "property": "allocate success never wraps: allocated' > allocated",
+        "result": "holds"
+      },
+      {
+        "property": "release ensure: allocated' = allocated - units, capacity unchanged",
+        "result": "holds"
+      },
+      {
+        "property": "release preserves invariant: allocated' <= capacity",
+        "result": "holds"
+      },
+      {
+        "property": "release cannot succeed with units = 0",
+        "result": "holds"
+      },
+      {
+        "property": "release cannot succeed with units > allocated",
+        "result": "holds"
+      },
+      {
+        "property": "release cannot succeed from a state with allocated > capacity",
+        "result": "holds"
+      },
+      {
+        "property": "release success never wraps: allocated' < allocated",
+        "result": "holds"
+      },
+      {
+        "property": "round-trip: allocate then release of the same units restores allocated",
+        "result": "holds"
+      }
+    ],
+    "properties_hold": 13,
+    "properties_total": 13,
+    "scope": "model-level encoding of units.crust require/ensure semantics"
+  }
+}
