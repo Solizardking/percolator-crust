@@ -13,7 +13,7 @@ No hiding executable behavior in proof files. The compiled artifact must be tied
 
 ## M0: fictional educational counter, no assets or network
 
-Start with a pure bounded counter to establish the workflow, not a live Percolator handler. `Impl/counter.crust` is a Crust source file; no third-party implementation copied. `Audit/counter.md` records the intended behavior. A future adapter should generate lean-svm DSL obligations from a version-pinned, reviewed representation and distinguish proof equivalence from test agreement. Do not claim that this initial example is a VerifiedHandler DSL port.
+Start with a pure bounded counter to establish the workflow, not a live Percolator handler. `Impl/counter.crust` is a Crust source file; no third-party implementation copied. `Audit/counter.md` records the intended behavior. A future adapter should generate lean-svm DSL obligations from a version-pinned, reviewed representation and distinguish proof equivalence from test agreement. The separately pinned Scalar DSL model proof has now built under Lean 4.36.0 (see [dsl-pin.md](dsl-pin.md)). It is not a complete VerifiedHandler DSL port; generated obligations and source-to-ELF correspondence remain outstanding.
 
 ## Roadmap
 
