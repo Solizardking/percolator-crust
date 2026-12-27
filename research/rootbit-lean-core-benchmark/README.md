@@ -1,0 +1,37 @@
+# Percolator × Crust — Lean Core performance research
+
+## Public reference
+
+Pinned comparison: [SrMessiSOL/percolator-rootbit, 16bd9ce6a71fe35dffa620a9dc89e2e1394b1f0c](https://github.com/SrMessiSOL/percolator-rootbit/blob/16bd9ce6a71fe35dffa620a9dc89e2e1394b1f0c/lean_core/README.md). This is the Lean Core research port, not its separate Rust V16 benchmark.
+
+| Published category | Cases | Rootbit CU | Lean CU | Derived savings |
+|---|---:|---:|---:|---:|
+| Matched successful | 386 | 1,143,744 | 1,691,898 | 32.40% |
+| Matched rejected | 444 | 419,165 | 641,341 | 34.64% |
+
+The reference reports 830 strict matches out of 869 signed local transactions. It explicitly reports 39 nonmatches. It reports 17 fully covered selectors and one partial selector out of 23; no compiled-Crust equivalence is established. The published Rootbit ELF is 174,648 bytes. Do not compare binary size without matching coverage.
+
+The requested 35.5% / 38.2% reductions have not been verified at this pin. Treat them as aspirational thresholds rather than attributed measurements.
+
+## Proposed research targets
+
+For the published Lean totals and identical cohorts:
+
+| Target | Success aggregate maximum CU | Rejection aggregate maximum CU |
+|---|---:|---:|
+| Strictly exceed 35.5% / 38.2% | 1,091,274 | 396,348 |
+| At least 40% savings both | 1,015,138 | 384,804 |
+
+These are integer arithmetic targets, not measured Crust performance.
+
+## Research acceptance gates
+
+1. Freeze the comparator source revision, compiler and runtime versions, workload identity, case definitions and measurement policy. Confirm license and permissions before any reuse.
+2. Prioritize benign, synthetic operation workloads with clear reference semantics. Maintain complete denominators and distinguish success, standard refusal, unsupported case, divergence and not-run results. Retain safety rules and compare successful outputs and normal rejection behavior. Do not use live challenge transactions or deployed-target testing.
+3. First establish a comparable safe subset with compiler-produced artifacts. Report subset totals only, not the full 830-case target. Independently validate the measurement method and artifact provenance; do not remove checks or cherry-pick cases to obtain lower CU.
+4. Record exact artifact hashes, compiler versions, runtime, instrumentation and deterministic replay evidence. Track size separately and never call a finite test a formal proof.
+5. Expand only after independent review of equivalence scope and qualification. Compare same workload and runtime before publishing a performance win. No mainnet, real accounts, funds, signing, network testing, or vulnerability reproduction.
+
+Existing evidence: [R3-04](https://github.com/Solizardking/percolator-crust/pull/32) compares a 74-case fictional checked counter. It is a useful measurement-method reference, not a result against the Rootbit Lean Core corpus.
+
+Status: benchmark target documentation only; full matched Crust candidate and measured CU remain unavailable.
