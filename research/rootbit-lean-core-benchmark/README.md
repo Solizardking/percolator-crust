@@ -35,3 +35,7 @@ These are integer arithmetic targets, not measured Crust performance.
 Existing evidence: [R3-04](https://github.com/Solizardking/percolator-crust/pull/32) compares a 74-case fictional checked counter. It is a useful measurement-method reference, not a result against the Rootbit Lean Core corpus.
 
 Status: benchmark target documentation only; full matched Crust candidate and measured CU remain unavailable.
+
+## First neutral compiler experiment
+
+[Source](neutral-fixture/units.crust) / [replay](neutral-fixture/replay.py) / [receipt](neutral-fixture/receipt.json). Fictional inventory allocation and release, not a port of Lean Core. Default ELF 1,008 B; optimized ELF 920 B (8.73% smaller). Static longest-path estimate 54 → 49 (9.26% lower), shortest path 6 unchanged. Two local runs reproduced identical JSON. Compiler SHA is pinned in the receipt. Run `python3 research/rootbit-lean-core-benchmark/neutral-fixture/replay.py /path/to/Crust`. LiteSVM and Z3 were unavailable, so actual CU, runtime parity and formal proof were not measured. No claim of a Rootbit head-to-head win.
