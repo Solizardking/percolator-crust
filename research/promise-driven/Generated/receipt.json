@@ -1,0 +1,11 @@
+{
+  "scope": "generated pure arithmetic ELF, positive fictional fixture correspondence (not all-input compiled proof)",
+  "cases": 1005,
+  "mismatches": 0,
+  "elf_bytes": 352,
+  "elf_sha256": "2998c709acf418da8ab7f319eafb14825a90e25d611fb464afb957bc657f520e",
+  "cu_min": 27,
+  "cu_max": 27,
+  "cu_mean": 27.0,
+  "runtime": "solders LiteSVM 0.29.0"
+}
