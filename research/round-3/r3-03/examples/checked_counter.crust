@@ -1,0 +1,40 @@
+// R3-03 synthetic corpus, example 1: bounded monotonic step counter.
+// Offline harmless arithmetic fixture for compiler artifact reproducibility checks.
+program r3_checked_counter;
+
+account Counter {
+    value: u64,
+    ceiling: u64,
+    ops: u64,
+
+    always value <= ceiling;
+}
+
+instruction init(c: new Counter, ceiling: u64) {
+    require ceiling > 0;
+    c.value = 0;
+    c.ceiling = ceiling;
+    c.ops = 0;
+    ensure c.value == 0;
+    ensure c.ceiling == ceiling;
+}
+
+instruction add_step(c: mut Counter, delta: u64) {
+    require delta > 0;
+    require delta <= c.ceiling - c.value;
+    require c.ops < 18446744073709551615;
+    c.value = c.value + delta;
+    c.ops = c.ops + 1;
+    ensure c.value == old(c.value) + delta;
+    ensure c.ceiling == old(c.ceiling);
+}
+
+instruction sub_step(c: mut Counter, delta: u64) {
+    require delta > 0;
+    require delta <= c.value;
+    require c.ops < 18446744073709551615;
+    c.value = c.value - delta;
+    c.ops = c.ops + 1;
+    ensure old(c.value) - c.value == delta;
+    ensure c.ceiling == old(c.ceiling);
+}
