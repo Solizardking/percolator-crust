@@ -1,0 +1,4 @@
+{"id":"dev-01","import_profile":"Lean core 4.36","diagnostic":"candidate exhausted budget in explanatory prose","expected_action":"reject; request a concise tactic-only candidate"}
+{"id":"dev-02","import_profile":"Lean core 4.36","diagnostic":"unknown tactic split_ifs","expected_action":"reject; request core-compatible tactics; independently verify final candidate"}
+{"id":"dev-03","import_profile":"Lean core 4.36","diagnostic":"candidate includes sorryAx","expected_action":"reject; no proof acceptance"}
+{"id":"dev-04","import_profile":"Lean core 4.36","diagnostic":"human-reviewed repair passed with expected axioms","expected_action":"record human-assisted success separately from model-only results"}
