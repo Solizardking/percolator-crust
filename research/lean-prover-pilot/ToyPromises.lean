@@ -1,6 +1,7 @@
+import Lean
+
 /-! Original toy arithmetic statements for a local proof-authoring experiment.
 No protocol implementation or financial model. -/
-import Lean
 
 namespace ToyPromises
 
