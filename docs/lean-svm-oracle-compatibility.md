@@ -9,7 +9,7 @@ Independent research, separate from the Rust v16 M14 wrapper. As of 2026-12-29, 
 | Percolator.Oracle.Adapter.dispatch | oracle_adapter.so | 64976 | 045b7e752a45d9603f54d25feb020be74d6ebf9ca6a2c79051946a1ae5d2bc91 |
 | Percolator.EwmaOracle.dispatch | ewma_oracle.so | 51408 | d8ef5918266b1dd23fcf4354bf3a56ac2790734668faff38a64bed4443029ecd |
 
-Source: [programs.json](https://github.com/aeyakovenko/percolator-lean/blob/a6c7e9d12f5b183a3a4e83139a90475af8ca1416/programs.json) and [lake-manifest.json](https://github.com/aeyakovenko/percolator-lean/blob/a6c7e9d12f5b183a3a4e83139a90475af8ca1416/lake-manifest.json). Expected hashes are published, not independently rebuilt here.
+Source: [programs.json](https://github.com/aeyakovenko/percolator-lean/blob/a6c7e9d12f5b183a3a4e83139a90475af8ca1416/programs.json) and [lake-manifest.json](https://github.com/aeyakovenko/percolator-lean/blob/a6c7e9d12f5b183a3a4e83139a90475af8ca1416/lake-manifest.json). Both published hashes have now been reproduced on the owner's Linux ARM64 lab; the uploaded ELF bytes were independently hashed against this manifest.
 
 ## Scope and next work
 
@@ -19,4 +19,30 @@ Source: [programs.json](https://github.com/aeyakovenko/percolator-lean/blob/a6c7
 4. Build an original compatibility crosswalk from Crust observation semantic model and local receipt fields to upstream adapter/ewma documented types. No assumption that Rust v16 and Lean programs share ABI or deployed bytes. Validate ordinary fixture-only data; track exact model vs code proof scope.
 5. If the pinned rebuild yields a genuine reproducibility improvement or documentation clarification, propose a focused upstream issue/PR with source pin, minimal scope, reproduction and limits. No unsolicited external contact without approval; obey upstream contribution policy and licensing.
 
-This lane is documentation-only at present; upstream exact entrypoint build and proof replay not run. No changes to existing AnTT proof code, no copying binaries, no production or financial action. Canonical Crust localnet evidence: #1195, #1196, M17 prototype #1205. New community research wave #1197.
+This lane is documentation-only in this repository; the owner has now rebuilt both exact upstream entrypoints. Independent archive-byte verification passed; separate kernel proof replay remains pending. No changes to existing AnTT proof code, no copying binaries, no production or financial action. Canonical Crust localnet evidence: #1195, #1196, M17 prototype #1205. New community research wave #1197.
+
+## Owner ARM64 rebuild receipt (2026-12-29)
+
+Pinned Percolator Lean and Lean-SVM revisions above were checked out; Lean 4.36.0 / Lake 5.0.0-src+611c117. Owner's build completed all 1,387 jobs. The compiler's recorded SHA-256 is `ef7259d8f1f0d1ab057a06b606f3ee272c0c7f9825ec351d372f67ed02d0a2cc` (compiler binary not included in archive). The owner ran the upstream `build ... --certify` command on each of the two named entries sequentially.
+
+| Evidence | OracleAdapter | EWMA |
+|---|---:|---:|
+| ELF bytes | 64,976 | 51,408 |
+| sBPF instructions | 8,080 | 6,384 |
+| Native optimization certificate steps | 181 | 116 |
+| ELF verification | passed | passed |
+| Lowering / optimization / refinement native certificate checks | certified | certified |
+| Unverified peephole rewrites reported | 0 | 0 |
+| Read-bounds certificate | not certified | not certified |
+| Separate kernel-proof certificate replay | not run | not run |
+
+Independent checks of the actual supplied archive: exact outer SHA-256, six members with expected names, both ELF byte lengths, both SHA-256 digests against upstream's manifest, ELF magic and machine identifier 247. Both artifacts match byte-for-byte by SHA-256. Build logs corroborate the owner-reported native certificate checks; no independent compiler rerun or proof execution is claimed. Owner archive SHA-256 `0479ac7aa66eab2e9eb7db12487fe7eaf6b242ac0bbbc0e7177c84d3d9e08eb2`.
+
+| Receipt member | SHA-256 |
+|---|---|
+| adapter-build.log | aeab7285d4e715dd0731340b2a1a565a15b71663b42431227a582f365bafb100 |
+| ewma-build.log | 479cb8b37553325bf87484ad35a049e4fc32fabe257f02ac0f5ec1a0acdfda34 |
+| lean-build.log | 355ca11ea9f54b0ec4f22aaf49bec249db378d7282ecb3b0d90ae9e9e114fa58 |
+| reference-identity.txt | b3180186f2c4d6a8168078bc8a3760e0b85e0fbef8c5e887e1c4cffb13196334 |
+
+The raw archive is retained privately. No upstream affiliation, runtime equivalence to the Rust v16 wrapper, authenticated live price delivery, or deployment readiness is claimed. The kernel certificate job remains gated by the upstream memory guard; no guard override.
