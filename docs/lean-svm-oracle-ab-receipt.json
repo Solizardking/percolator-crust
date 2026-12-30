@@ -149,5 +149,39 @@
     "Equivalence between Lean-SVM oracle ELFs and the Rust-compiled sBPF v3 wrapper",
     "Live market price authentication, risk-engine completeness, or Devnet/mainnet readiness",
     "Upstream affiliation or endorsement"
-  ]
+  ],
+  "a1_vs_a2_theorem_guarantee_check": {
+    "oracle_adapter": {
+      "a1_theorems": 4473,
+      "a2_theorems": 4479,
+      "removed": 0,
+      "type_changed": 0,
+      "added": 6,
+      "added_names": [
+        "asmCallOffsets",
+        "lowerCoverageLabels",
+        "lowerHelperLabels",
+        "lowerLinksEntry",
+        "lowerLinksHelpers",
+        "lowerLinksRodata"
+      ],
+      "old_guarantees_weakened": false
+    },
+    "ewma_oracle": {
+      "a1_theorems": 4034,
+      "a2_theorems": 4040,
+      "removed": 0,
+      "type_changed": 0,
+      "added": 6,
+      "added_names": [
+        "asmCallOffsets",
+        "lowerCoverageLabels",
+        "lowerHelperLabels",
+        "lowerLinksEntry",
+        "lowerLinksHelpers",
+        "lowerLinksRodata"
+      ],
+      "old_guarantees_weakened": false
+    }
+  }
 }
