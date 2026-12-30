@@ -1,7 +1,7 @@
 {
   "schema": "percolator-crust/evidence-index/v1",
-  "index_version": "1.0.0",
-  "generated_for": "Draft PR docs/evidence-index-and-receipt-schema (offline documentation only)",
+  "index_version": "1.1.0",
+  "generated_for": "Draft PR docs/oracle-m14-m27-evidence-dec30 (additive Oracle M14-M27 & CV-17 scoped evidence; offline documentation only)",
   "disclaimer": "Independent Crust research inspired by Toly's Percolator work and the original Round 1 bounty earned by @0rdlibrary. Not affiliated with or endorsed by Toly, Percolator, AnTT or their maintainers. Not an audit. No production readiness claimed.",
   "evidence_tiers": {
     "a": "(a) document/provenance check",
@@ -17,7 +17,9 @@
     "crust_ledger_main": "6f581c7e8a914caabb8f51390d6be567597ff44c",
     "historical_antt_check_tree_commit": "9e83273ae057379738f760f4142654c7c2fe175d",
     "historical_ci_run_51136815686_head": "0e7d4123bff8a8319266bada4066351dd3e9dffc",
-    "live_site_deploy_commit_metadata": "16a208cc22bd6345f8f11b4d6ee1837e05c7fbf8"
+    "live_site_deploy_commit_metadata": "16a208cc22bd6345f8f11b4d6ee1837e05c7fbf8",
+    "percolator_crust_main_2026_12_30": "d6e83486a78cfcb5e3d3f676efd2c1ac2c3616d8",
+    "crust_main_2026_12_30": "fb42a3107ad24c966e8c2e6989fc271030635550"
   },
   "entries": [
     {
@@ -263,6 +265,232 @@
       "limitations": [
         "Finite execution, not a proof for all inputs.",
         "Not independently reproduced by a third party."
+      ]
+    },
+    {
+      "id": "ORACLE-M14-LOCAL-MARKET",
+      "title": "Oracle M14: local SOL/USD market provisioning and Agave 4.5.2 RPC simulation",
+      "status": "open draft PR; author-reported; not merged",
+      "historical": false,
+      "tier": "a",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1144",
+        "commit": "28456e01fe3a3532253e2c4de7ed8dba7476768a"
+      },
+      "checker": "Agave 4.5.2 ledger tool and RPC simulation (author-reported in PR #1144)",
+      "claim": "Author reports local genesis staging of M13 market/portfolio/mint and RPC simulation crank at 50,827 CU with synthetic fresh fixture.",
+      "independently_checked_here": "Provenance only: PR #1144 head SHA 28456e01fe3a and open draft status verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "localnet persistence",
+        "fresh live price authentication",
+        "exact-bytecode refinement",
+        "Devnet/mainnet deployment"
+      ],
+      "limitations": [
+        "Open draft PR; not merged.",
+        "No persistence across restarts.",
+        "Synthetic fixture only; no live market funds or authentication."
+      ]
+    },
+    {
+      "id": "ORACLE-M17-LOCALNET-RESTART",
+      "title": "Oracle M17: isolated localnet persistence and clean restart canary",
+      "status": "open draft PR; author-reported; not merged",
+      "historical": false,
+      "tier": "a",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1205",
+        "commit": "894400d5fb2cf624021d54313e07b8cd3dad7ba6"
+      },
+      "checker": "Loopback localnet restart harness (author-reported in PR #1205)",
+      "claim": "Author reports post-state byte equality across clean restart on timestamp-rebased local fixture.",
+      "independently_checked_here": "Provenance only: PR #1205 head SHA 894400d5fb2c and open draft status verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "independent validator restart replay here",
+        "fresh live price authentication",
+        "exact-bytecode refinement",
+        "Devnet/mainnet deployment"
+      ],
+      "limitations": [
+        "Open draft PR; not merged.",
+        "Timestamp-rebased fixture; not fresh authenticated oracle delivery."
+      ]
+    },
+    {
+      "id": "ORACLE-M21-PYTH-RECEIVER-CLOCK",
+      "title": "Oracle M21: scoped native Pyth receiver layout and runtime Clock Z3 check",
+      "status": "open draft PR; author-reported; not merged",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1219",
+        "commit": "d8ce8d999139811d0132ea06186b251bb92d4966"
+      },
+      "checker": "Solders 0.29.0 + Z3 5.5.0 over 2,400 B ELF (SHA-256 3b589d8530f9b32d7d57d68b9a0176ee9a32bc492269eb75a832b088850b65cc), author-reported",
+      "claim": "Author reports 33/33 unsigned local fixture age decisions matched (31 accepted at 394 CU, 2 refused) and 5 UNSAT disagreement queries over arbitrary Clock timestamps after the Clock syscall.",
+      "independently_checked_here": "Provenance only: PR #1219 head SHA d8ce8d999139 and ELF digest metadata verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "independent Z3/Solders replay here",
+        "live signed Pyth Core authentication",
+        "exact-bytecode Lean kernel proof",
+        "deployment"
+      ],
+      "limitations": [
+        "Open draft PR; not merged.",
+        "Historical unsigned capture; does not prove live Pyth signature verification."
+      ]
+    },
+    {
+      "id": "ORACLE-M22-PRICE-GATE",
+      "title": "Oracle M22: compiled SOL/USD price gate with runtime-only identity/owner/Clock",
+      "status": "open draft PR; author-reported; not merged",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1226",
+        "commit": "0d6da627c78ef24357f692e4e600add3bcf29204"
+      },
+      "checker": "Compiled gate verifier over Pyth PriceUpdateV2 134-byte layout (author-reported in PR #1226)",
+      "claim": "Author reports full compiled gate check accepting only 134-byte Full Pyth PriceUpdateV2 with pinned feed ID, exponent -8, zero trailing byte, and runtime-only identity/ownership/Clock.",
+      "independently_checked_here": "Provenance only: PR #1226 head SHA 0d6da627c78e and open draft status verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "independent replay here",
+        "live Devnet oracle cadence qualification",
+        "exact-bytecode Lean kernel proof",
+        "deployment"
+      ],
+      "limitations": [
+        "Open draft PR; not merged.",
+        "Does not replace live Pyth signer/receiver authentication or risk engine qualification."
+      ]
+    },
+    {
+      "id": "ORACLE-M26-PRIVATE-DEVNET-REHEARSAL",
+      "title": "Oracle M26: private Devnet-feature rehearsal with sBPF v3 wrapper",
+      "status": "open draft PR; author-reported; Devnet/mainnet NO-GO",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1246",
+        "commit": "bbebbc1d507a70c4b63ab9665bd256f3dbf0a1f2"
+      },
+      "checker": "Private cluster rehearsal + 36,000 model comparisons; Rust wrapper v3 ELF 1,354,568 B SHA-256 ac0907b074dc992508bb04e1efafd10f2ef2c84891cddbb385e1908539b7627a (author-reported)",
+      "claim": "Author reports M24 v0 ELF rejected by Devnet-feature loader, rebuilt sBPF v3 wrapper reproducible in two folders, 28 private rehearsal transactions and 36,000 model comparisons. Source observed 13-50 min stale; fallback advances average after 60 slots.",
+      "independently_checked_here": "Provenance only: PR #1246 head SHA bbebbc1d507a and open draft status verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "independent cross-host v3 rebuild",
+        "public Devnet deployment",
+        "Lean-SVM kernel proof (Rust wrapper is separate from Lean oracle)",
+        "security audit"
+      ],
+      "limitations": [
+        "Devnet and mainnet are strictly NO-GO.",
+        "Lean-SVM proofs do NOT transfer to the Rust-compiled v3 wrapper ELF.",
+        "Devnet source observed 13-50 min stale; 10 qualification gates remain open."
+      ]
+    },
+    {
+      "id": "ORACLE-M27-STRICT-STALE-PAUSE",
+      "title": "Oracle M27: strict 30s stale-price market pause (64/148 upstream regressions still failing)",
+      "status": "open draft PR; incomplete; Devnet/mainnet NO-GO",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1255",
+        "commit": "9f5e513438a6e559bf37e5e4b6524bda2c29fb6c"
+      },
+      "checker": "Local private rehearsal + guards.py + upstream regression suite; wrapper v3 ELF SHA-256 0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+      "claim": "Strict 30s pause using report time and runtime Clock. Author reports 2,825 matched local calls (2,589 unchanged, 236 refused stale), 51 private transactions, 8 guard-removal controls, and 84/148 upstream regression tests passing.",
+      "independently_checked_here": "Provenance only: PR #1255 head SHA 9f5e513438a6 and open draft status verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "complete stateful upstream fuzz",
+        "CU suite",
+        "public Devnet/mainnet deployment",
+        "independent security audit"
+      ],
+      "limitations": [
+        "Devnet and mainnet are strictly NO-GO.",
+        "64 of 148 upstream regression tests still fail and stateful fuzz is incomplete.",
+        "Blanket pause also refuses risk-reducing actions; safe unwind policy requires owner review."
+      ]
+    },
+    {
+      "id": "CRUST-AMM-MARKET-VALIDATOR-1260",
+      "title": "Combined receipt linking AMM, Crust bank, Agave 4.5.2, LiteSVM and M27 private market cases",
+      "status": "open draft PR; author-reported; not merged",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1260",
+        "commit": "c2275ee141ee0ea633840be76cd88945611f238b"
+      },
+      "checker": "Two independent receipt checkers + 30 modified-receipt refusal controls (author-reported in PR #1260)",
+      "claim": "Author reports 500 three-runtime AMM calls (Agave 4.5.2, Crust bank, LiteSVM) and 12 recorded private market cases from #1255 with read-only static preview.html.",
+      "independently_checked_here": "Provenance only: PR #1260 head SHA c2275ee141ee and open draft status verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "fresh live market authentication",
+        "independent bank consensus",
+        "deployment"
+      ],
+      "limitations": [
+        "Open draft PR; not merged.",
+        "Recorded private fixtures only; not live market authentication or consensus."
+      ]
+    },
+    {
+      "id": "CV17-REPLAY-167-OF-168",
+      "title": "CV-17: 4-lane Agave 4.5.2 local replay (167/168 transactions matched on Linux x86_64)",
+      "status": "open draft PR; independently replayed on Linux x86_64; not merged",
+      "historical": false,
+      "tier": "d",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1268",
+        "commit": "dbbe58abc560c33886153a348d942a034827c96d"
+      },
+      "checker": "Agave 4.5.2 vs Crust bank differential replay; receipt SHA-256 a32484ecd577fc2c801163f9c57272d7c8e88db0b4231b41bdf54fae52118fc0; 16 tests",
+      "claim": "Replays 167/168 local Agave 4.5.2 transactions with 0 different, 0 blocked, and 1 unsupported Memo sBPF v0 transaction.",
+      "independently_checked_here": "Provenance: PR #1268 head SHA dbbe58abc560 verified live via GitHub API on 2026-12-30 (independent x86_64 replay recorded in PR #1268).",
+      "not_run": [
+        "Memo sBPF v0 loader",
+        "full Devnet pre-state execution (remains 1/521)",
+        "multi-node consensus",
+        "voting"
+      ],
+      "limitations": [
+        "Local fixture corpus only; real Devnet sample remains 1/521 executed.",
+        "Not consensus or voting qualification."
+      ]
+    },
+    {
+      "id": "CV17-VOTESTATEV4-INVENTORY",
+      "title": "CV-17: bounded VoteStateV4 snapshot inventory (slots 4 and 72)",
+      "status": "open draft PR; bounded snapshot decode only; not merged",
+      "historical": false,
+      "tier": "c",
+      "source": {
+        "repository": "Solizardking/Crust",
+        "pull_request": "https://github.com/Solizardking/Crust/pull/1272",
+        "commit": "caf84ca2528604f6442bcdf93d866d9bcd3905c0"
+      },
+      "checker": "Bounded VoteStateV4 decoder against saved private Agave snapshots; receipt SHA-256 5cb8d36a3ddf4baaeccba00b79578ccb523a29ee8ea695d6db32861205483c81; 4 tests",
+      "claim": "Decodes 2/2 VoteStateV4 accounts from saved private Agave snapshots (slots 4 and 72) with pinned solana-vote-interface 7.4.0 checksum verified.",
+      "independently_checked_here": "Provenance only: PR #1272 head SHA caf84ca25286 verified live via GitHub API on 2026-12-30.",
+      "not_run": [
+        "Rust differential decode",
+        "authenticated stake verification",
+        "vote-program execution",
+        "fork choice or voting"
+      ],
+      "limitations": [
+        "Snapshot decode only; does not establish authenticated stake, vote-program execution, fork choice, or voting readiness."
       ]
     }
   ],
