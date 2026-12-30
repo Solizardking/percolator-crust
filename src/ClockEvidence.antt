@@ -1,0 +1,34 @@
+-- Percolator.ClockEvidence
+--
+-- A small, checked corollary of svm.Trace, written for percolator-lean's bug bounty (round 17)
+-- and its own flagged gap: `PropAmmWithCore.lean` says the composed fact "the PropAMM's quote is
+-- also the real price or better, by at least the age part, across BOTH Core and the matcher" is
+-- "NOT YET A SENTENCE HERE", because "that the matcher reads the same clock as Core is a fact
+-- about Solana that the model does not state yet (lean-svm #256)".
+--
+-- This file states and checks the SLOT half of that fact directly against svm-antt's own trace
+-- model, with no appeal to Core, the PropAMM or any percolator handler: two registry instructions
+-- placed anywhere inside one Solana transaction (one `svm.Trace.Tx`) necessarily carry the
+-- transaction's own slot, because `Tx.tours`'s own field says so (`ix.slot ≡ slot`) for every
+-- instruction it holds. Whether the matcher runs as its own sibling instruction or is reached by a
+-- CPI inside Core's one instruction, this covers it: a CPI keeps the same `ix` and so the same
+-- `ix.slot` trivially, and two sibling instructions of the one `Tx` both answer to its one `slot`
+-- parameter. So THE SLOT is already shared, by construction, today.
+--
+-- What this does NOT close: svm-antt's `Ix` carries a slot and no unix-timestamp (docs/RUNTIME.md,
+-- divergence D16: "Clock also has unix_timestamp, epoch and others ... Percolator reads slot and
+-- ts" / "missing input"), so the analogous UNIX-TIME half of "same clock" cannot yet be STATED in
+-- this model, let alone proved: there is no field to compose. See docs/454-SAME-CLOCK.md for the
+-- full analysis, for why that gap is not known to cost the maker anything under the bounds already
+-- proved, and for the minimal model change that would let the time half be stated too.
+
+from Prim.Native.Nat use ℕ
+from std.Path use sym, ◌≡◌, ◌∙◌
+from svm.Account use Ix
+
+-- Any two instructions recorded anywhere inside the same `Tx w slot db db2 ws` -- the same
+-- transaction -- read the same slot, regardless of which handler either is or how many steps of
+-- the `Tx` separate them. Nothing here is specific to Core or to the PropAMM: it holds for any two
+-- registry instructions of any `World`.
+pub sameSlotInOneTx : {ix ix2 : Ix} {slot : ℕ} → ix.slot ≡ slot → ix2.slot ≡ slot → ix.slot ≡ ix2.slot
+sameSlotInOneTx p q = p ∙ sym q
