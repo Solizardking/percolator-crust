@@ -58,3 +58,19 @@ A result at one tier does not imply a result at another tier. No tier (e) result
 - This index is documentation. It does not re-run AnTT, Lean, Crust proofs or runtime replays of historical receipts.
 - Hosted GitHub Actions on this repository currently do not start because of an account billing lock; that is not a test failure.
 - Historical receipts are kept intact; nothing here edits them.
+
+## Additive scoped Oracle M14–M27 and CV-17 receipts (verified live 2026-12-30)
+
+All entries below refer to open draft PRs in `Solizardking/Crust` observed at `main` `fb42a3107ad24c966e8c2e6989fc271030635550`. None are merged, none are deployed to Devnet or mainnet, and **Devnet/mainnet remain strictly NO-GO**. Lean-SVM proofs do not transfer to the Rust-compiled sBPF v3 wrapper ELFs.
+
+| ID | PR & Head | Tier | Scope & recorded counts | Key limits / not run |
+|---|---|---|---|---|
+| ORACLE-M14-LOCAL-MARKET | [#1144](https://github.com/Solizardking/Crust/pull/1144) `28456e01` | (a) | Local Agave 4.5.2 RPC simulation crank (50,827 CU, synthetic fixture) | No persistence, no live auth, open draft |
+| ORACLE-M17-LOCALNET-RESTART | [#1205](https://github.com/Solizardking/Crust/pull/1205) `894400d5` | (a) | Localnet persistence and restart canary (timestamp-rebased fixture) | Rebased fixture, not fresh live auth, open draft |
+| ORACLE-M21-PYTH-RECEIVER-CLOCK | [#1219](https://github.com/Solizardking/Crust/pull/1219) `d8ce8d99` | (c) | Native receiver layout + runtime Clock Z3 check (2,400 B ELF, 33/33 local fixtures) | Unsigned historical capture, open draft |
+| ORACLE-M22-PRICE-GATE | [#1226](https://github.com/Solizardking/Crust/pull/1226) `0d6da627` | (c) | Compiled SOL/USD gate (134 B Full Pyth PriceUpdateV2, runtime-only Clock/owner) | Local fixture gate only, open draft |
+| ORACLE-M26-PRIVATE-DEVNET-REHEARSAL | [#1246](https://github.com/Solizardking/Crust/pull/1246) `bbebbc1d` | (c) | Private Devnet-feature rehearsal, sBPF v3 wrapper `ac0907b0…` (1,354,568 B), 36,000 model cases | Devnet/mainnet NO-GO; source 13–50 min stale; 10 gates open |
+| ORACLE-M27-STRICT-STALE-PAUSE | [#1255](https://github.com/Solizardking/Crust/pull/1255) `9f5e5134` | (c) | Strict 30s pause, wrapper v3 `0b123066…`, 2,825 local calls, 84/148 upstream regressions | **64/148 regressions fail**, stateful fuzz incomplete, CU suite not run, NO-GO |
+| CRUST-AMM-MARKET-VALIDATOR-1260 | [#1260](https://github.com/Solizardking/Crust/pull/1260) `c2275ee1` | (c) | 500 three-runtime AMM calls + 12 recorded private market cases, read-only preview | Recorded fixtures only, not live auth or consensus |
+| CV17-REPLAY-167-OF-168 | [#1268](https://github.com/Solizardking/Crust/pull/1268) `dbbe58ab` | (d) | 167/168 local Agave 4.5.2 transactions matched on Linux x86_64, 0 diff, 1 Memo v0 unsupported | Devnet sample remains 1/521; not consensus/voting |
+| CV17-VOTESTATEV4-INVENTORY | [#1272](https://github.com/Solizardking/Crust/pull/1272) `caf84ca2` | (c) | 2/2 VoteStateV4 accounts decoded from private snapshots (slots 4 & 72) | No Rust diff, no authenticated stake, no voting |
