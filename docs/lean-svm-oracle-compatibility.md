@@ -46,3 +46,26 @@ Independent checks of the actual supplied archive: exact outer SHA-256, six memb
 | reference-identity.txt | b3180186f2c4d6a8168078bc8a3760e0b85e0fbef8c5e887e1c4cffb13196334 |
 
 The raw archive is retained privately. No upstream affiliation, runtime equivalence to the Rust v16 wrapper, authenticated live price delivery, or deployment readiness is claimed. The kernel certificate job remains gated by the upstream memory guard; no guard override.
+
+## Independent Linux x86_64 A/B reproduction (2026-12-30)
+
+Machine-readable receipt: [`docs/lean-svm-oracle-ab-receipt.json`](lean-svm-oracle-ab-receipt.json). Reproducible script: [`scripts/reproduce_lean_svm_oracle_ab.sh`](../scripts/reproduce_lean_svm_oracle_ab.sh).
+
+Both runs used unchanged `aeyakovenko/percolator-lean@a6c7e9d12f5b183a3a4e83139a90475af8ca1416` on Linux x86_64 (8 vCPU, 15 GiB RAM, 11 GiB available) with Lean 4.36.0 (`611c117`) / Lake 5.0.0. Candidate A2 applied a disposable Lake dependency override only (`lakefile.toml` and `lake-manifest.json`) to `aeyakovenko/lean-svm@25f0dc1e6e7f8f059c9b9ca5dca19f829c95ef0a` (141 commits ahead of `8393f43f`).
+
+| Check | A1 Baseline (`8393f43f`) | A2 Candidate (`25f0dc1e`) | Match / Result |
+|---|---:|---:|---|
+| `oracle_adapter.so` size & SHA-256 | 64,976 B `045b7e75…2bc91` | 64,976 B `045b7e75…2bc91` | **BYTE-IDENTICAL** (matches `programs.json` & ARM64) |
+| `oracle_adapter.so` `--certify` wall / RSS | 9.02 s / 1,740.7 MiB | 8.85 s / 1,734.8 MiB | Certified (181 opt steps, 0 unverified peephole) |
+| `ewma_oracle.so` size & SHA-256 | 51,408 B `d8ef5918…29ecd` | 51,408 B `d8ef5918…29ecd` | **BYTE-IDENTICAL** (matches `programs.json` & ARM64) |
+| `ewma_oracle.so` `--certify` wall / RSS | 11.72 s / 1,747.7 MiB | 11.82 s / 1,741.8 MiB | Certified (116 opt steps, 0 unverified peephole) |
+| Read-bounds (`OracleAdapter` & `EwmaOracle`) | NOT CERTIFIED | NOT CERTIFIED | `--require-read-bounds` REFUSED (exit 1) on both |
+| `--dump-cert` theorems (Adapter / EWMA) | 4,521 / 4,066 | 4,527 / 4,072 | +6 finer-grained sub-proofs in `25f0dc1e` |
+| Full `scripts/certify-programs.sh` | **NOT RUN** | **NOT RUN** | Host 11 GiB < `MIN_GB=150` guard (guard respected) |
+| Bounded `--kernel-proof` (`helperCertFixtureEntry`, 480 B) | PASS (33 mods, 25.80 s, 2.59 GiB) | PASS (54 mods, 35.19 s, 2.62 GiB) | Both `CertifiedElf`; axioms `[Quot.sound, Classical.choice, propext]`; read-bounds PASS |
+| Bounded 1-bit-flip negative control (`5384950b…`) | REFUSED (exit 1) | REFUSED (exit 1) | Both refuse tampered ELF |
+
+### Reviewer scope summary
+
+- **Established here:** Independent cross-architecture (x86_64 Linux) byte-for-byte reproduction of both pinned Percolator oracle ELFs on `8393f43f` and `25f0dc1e` with zero Percolator source changes; native lowering/optimization/refinement acceptance; `--require-read-bounds` refusal; and full end-to-end Lean kernel proof verification (with standard axioms only and 1-bit-flip refusal) on the bounded 480-byte `helperCertFixtureEntry` fixture.
+- **Not established here:** Full separate Lean kernel proof execution for `OracleAdapter` or `EwmaOracle` (gated by `MIN_GB=150`), read-bounds certification for either oracle, equivalence to the Rust sBPF v3 wrapper, live price authentication, or deployment readiness.
