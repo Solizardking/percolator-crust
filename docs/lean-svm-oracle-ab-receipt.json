@@ -1,0 +1,187 @@
+{
+  "schema": "percolator-crust/lean-svm-oracle-ab-receipt/v1",
+  "recorded_at_utc": "2026-12-30T20:10:00Z",
+  "host": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpus": 8,
+    "ram_total_gib": 15,
+    "ram_available_gib": 11,
+    "toolchain": "leanprover/lean4:v4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+    "lake": "5.0.0-src+611c117"
+  },
+  "source": {
+    "percolator_lean_repo": "https://github.com/aeyakovenko/percolator-lean",
+    "percolator_lean_commit": "a6c7e9d12f5b183a3a4e83139a90475af8ca1416",
+    "percolator_source_modified": false
+  },
+  "runs": {
+    "a1_baseline": {
+      "lean_svm_commit": "8393f43f591e5caf7a0b4e68725d0d231bc7bc44",
+      "lean_svm_bin_sha256": "91854830b73bb36d679e5b9aef58f190752bf761b6466c83980583c0598bb604",
+      "oracle_adapter": {
+        "entry": "Percolator.Oracle.Adapter.dispatch",
+        "elf_bytes": 64976,
+        "elf_sha256": "045b7e752a45d9603f54d25feb020be74d6ebf9ca6a2c79051946a1ae5d2bc91",
+        "matches_programs_json": true,
+        "matches_arm64_lab": true,
+        "instructions": 8080,
+        "opt_steps": 181,
+        "unverified_peephole_rewrites": 0,
+        "native_certify": "CERTIFIED (translation, lower, opt, refinement)",
+        "read_bounds": "NOT CERTIFIED",
+        "require_read_bounds_negative_control": "REFUSED (exit 1)",
+        "wall_s": 9.02,
+        "cpu_s": 9.9,
+        "peak_rss_mib": 1740.7,
+        "dump_cert_bytes": 22993023,
+        "dump_cert_sha256": "3c7a34dd21b8a49a8d0e55d948e858ea09d54d48e8c4e0be74d930b344d8ce20",
+        "dump_cert_theorems": 4521,
+        "dump_cert_wall_s": 18.93,
+        "separate_kernel_proof": "NOT RUN (host MemAvailable 11 GiB < upstream certify-programs.sh MIN_GB=150 guard)"
+      },
+      "ewma_oracle": {
+        "entry": "Percolator.EwmaOracle.dispatch",
+        "elf_bytes": 51408,
+        "elf_sha256": "d8ef5918266b1dd23fcf4354bf3a56ac2790734668faff38a64bed4443029ecd",
+        "matches_programs_json": true,
+        "matches_arm64_lab": true,
+        "instructions": 6384,
+        "opt_steps": 116,
+        "unverified_peephole_rewrites": 0,
+        "native_certify": "CERTIFIED (translation, lower, opt, refinement)",
+        "read_bounds": "NOT CERTIFIED",
+        "require_read_bounds_negative_control": "REFUSED (exit 1)",
+        "wall_s": 11.72,
+        "cpu_s": 12.92,
+        "peak_rss_mib": 1747.7,
+        "dump_cert_bytes": 30475912,
+        "dump_cert_sha256": "163fc4edc65ee33c1debfcc19d80d92818ddf120fb9aa4739c1cb8aa1460bbb0",
+        "dump_cert_theorems": 4066,
+        "dump_cert_wall_s": 24.68,
+        "separate_kernel_proof": "NOT RUN (host MemAvailable 11 GiB < upstream certify-programs.sh MIN_GB=150 guard)"
+      },
+      "bounded_kernel_proof_fixture": {
+        "entry": "LeanSVM.Svm.RealBytesChainProg.helperCertFixtureEntry",
+        "elf_bytes": 480,
+        "elf_sha256": "b042d708cd6285156bb466e48f3628f1bd90e0b1dee66b07c097d28ea39248de",
+        "read_bounds": "PASS (IR account-data bounds, minSlots=1)",
+        "kernel_proof_status": "PASS (CertifiedElf)",
+        "cert_modules": 33,
+        "axioms": [
+          "Quot.sound",
+          "Classical.choice",
+          "propext"
+        ],
+        "wall_s": 25.8,
+        "cpu_s": 42.13,
+        "peak_rss_mib": 2592.1,
+        "bit_flip_negative_control": "REFUSED (exit 1; tampered SHA-256 5384950b01a3423ee5cbf32c922c7a42154fdff6329c4b057e4f466fe87de557)"
+      }
+    },
+    "a2_candidate": {
+      "lean_svm_commit": "25f0dc1e6e7f8f059c9b9ca5dca19f829c95ef0a",
+      "lean_svm_bin_sha256": "4e54727fac3b32c028090cd2ee300d29c241ccc332a7207ae845f9985275f84e",
+      "disposable_lake_override_only": true,
+      "oracle_adapter": {
+        "entry": "Percolator.Oracle.Adapter.dispatch",
+        "elf_bytes": 64976,
+        "elf_sha256": "045b7e752a45d9603f54d25feb020be74d6ebf9ca6a2c79051946a1ae5d2bc91",
+        "byte_identical_to_a1": true,
+        "instructions": 8080,
+        "opt_steps": 181,
+        "unverified_peephole_rewrites": 0,
+        "native_certify": "CERTIFIED (translation, lower, opt, refinement)",
+        "read_bounds": "NOT CERTIFIED",
+        "require_read_bounds_negative_control": "REFUSED (exit 1)",
+        "wall_s": 8.85,
+        "cpu_s": 9.73,
+        "peak_rss_mib": 1734.8,
+        "dump_cert_bytes": 22999648,
+        "dump_cert_sha256": "05f2ee679644df114bd8e2fafa46f989ee4e004820737672d846e5deed53f02e",
+        "dump_cert_theorems": 4527,
+        "dump_cert_wall_s": 18.89,
+        "separate_kernel_proof": "NOT RUN (host MemAvailable 11 GiB < upstream certify-programs.sh MIN_GB=150 guard)"
+      },
+      "ewma_oracle": {
+        "entry": "Percolator.EwmaOracle.dispatch",
+        "elf_bytes": 51408,
+        "elf_sha256": "d8ef5918266b1dd23fcf4354bf3a56ac2790734668faff38a64bed4443029ecd",
+        "byte_identical_to_a1": true,
+        "instructions": 6384,
+        "opt_steps": 116,
+        "unverified_peephole_rewrites": 0,
+        "native_certify": "CERTIFIED (translation, lower, opt, refinement)",
+        "read_bounds": "NOT CERTIFIED",
+        "require_read_bounds_negative_control": "REFUSED (exit 1)",
+        "wall_s": 11.82,
+        "cpu_s": 13.01,
+        "peak_rss_mib": 1741.8,
+        "dump_cert_bytes": 30480863,
+        "dump_cert_sha256": "5a89b1f7c98a5b9032b791cb06dc196a9717803ba378430e9a0e79a429ace3c6",
+        "dump_cert_theorems": 4072,
+        "dump_cert_wall_s": 25.1,
+        "separate_kernel_proof": "NOT RUN (host MemAvailable 11 GiB < upstream certify-programs.sh MIN_GB=150 guard)"
+      },
+      "bounded_kernel_proof_fixture": {
+        "entry": "LeanSVM.Svm.RealBytesChainProg.helperCertFixtureEntry",
+        "elf_bytes": 480,
+        "elf_sha256": "b042d708cd6285156bb466e48f3628f1bd90e0b1dee66b07c097d28ea39248de",
+        "byte_identical_to_a1": true,
+        "read_bounds": "PASS (IR account-data bounds, minSlots=1)",
+        "kernel_proof_status": "PASS (CertifiedElf)",
+        "cert_modules": 54,
+        "axioms": [
+          "Quot.sound",
+          "Classical.choice",
+          "propext"
+        ],
+        "wall_s": 35.19,
+        "cpu_s": 63.39,
+        "peak_rss_mib": 2624.8,
+        "bit_flip_negative_control": "REFUSED (exit 1; tampered SHA-256 5384950b01a3423ee5cbf32c922c7a42154fdff6329c4b057e4f466fe87de557)"
+      }
+    }
+  },
+  "not_claimed": [
+    "Full separate kernel-proof execution for Percolator OracleAdapter or EwmaOracle (blocked by upstream MIN_GB=150 guard on 15 GiB host)",
+    "Read-bounds certification for OracleAdapter or EwmaOracle (both pins report NOT CERTIFIED and refuse --require-read-bounds)",
+    "Equivalence between Lean-SVM oracle ELFs and the Rust-compiled sBPF v3 wrapper",
+    "Live market price authentication, risk-engine completeness, or Devnet/mainnet readiness",
+    "Upstream affiliation or endorsement"
+  ],
+  "a1_vs_a2_theorem_guarantee_check": {
+    "oracle_adapter": {
+      "a1_theorems": 4473,
+      "a2_theorems": 4479,
+      "removed": 0,
+      "type_changed": 0,
+      "added": 6,
+      "added_names": [
+        "asmCallOffsets",
+        "lowerCoverageLabels",
+        "lowerHelperLabels",
+        "lowerLinksEntry",
+        "lowerLinksHelpers",
+        "lowerLinksRodata"
+      ],
+      "old_guarantees_weakened": false
+    },
+    "ewma_oracle": {
+      "a1_theorems": 4034,
+      "a2_theorems": 4040,
+      "removed": 0,
+      "type_changed": 0,
+      "added": 6,
+      "added_names": [
+        "asmCallOffsets",
+        "lowerCoverageLabels",
+        "lowerHelperLabels",
+        "lowerLinksEntry",
+        "lowerLinksHelpers",
+        "lowerLinksRodata"
+      ],
+      "old_guarantees_weakened": false
+    }
+  }
+}
