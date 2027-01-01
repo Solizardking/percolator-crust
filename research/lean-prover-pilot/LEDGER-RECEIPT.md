@@ -1,0 +1,11 @@
+# Fictional accounting proof experiment
+
+Reference program `LedgerPromises.lean` (SHA-256 `720cee27e4daa7033c2eae12f65c44aea2dd578a6370885aa3385ff4ee686d8a`) passed Lean 4.36.0 with warnings as errors. All three statements passed: conserved total, zero movement, and conservation across two successive operations. Axioms observed: propext and Quot.sound only. This is an invented two-account Nat model, not a proof of any Percolator implementation, runtime, financial system or deployed bytes.
+
+The first Q4 model request used the same pinned artifact and llama.cpp build as FIRST-RECEIPT.md, six CPU threads, temperature 0, seed 42, max 128 tokens. It exhausted the token budget after 187.958 seconds (0.694 generation tokens/s), producing explanatory prose and no proof. Verdict: 0/1 model proof accepted for this statement. No model output was executed. The manually authored reference remains 3/3. The code-completion retry (64-token limit, same seed and model, raw completion endpoint) returned 43 tokens in 65.549 seconds. Its manually extracted tactic script contained an unknown tactic (`split_ifs`); Lean rejected it with exit 1 and unresolved goals. No AI proof accepted; 0/2 attempts. The reference remains 3/3. This indicates a constrained syntax/import-awareness improvement opportunity, not a protocol defect.
+
+## Import-aware diagnostic feedback experiment
+
+A third model attempt explicitly included the prior Lean diagnostic, core-only import profile, and a warning against `split_ifs`. Q4, seed 42, temperature 0, raw completion, 64 tokens. It still emitted `split_ifs` and exhausted its budget (96.191 s, 0.701 tokens/s). Rejected before execution by `feedback_gate.py`. Raw model acceptance remains 0/3 on this harder fictional theorem.
+
+Added a fixture-only candidate classifier: reject exhausted budgets, known unavailable tactics and disallowed proof constructs; all other candidates require human review. Four local classification assertions passed. This is not a general parser or sandbox. A human-reviewed core-Lean repair in `LedgerFeedbackRepair.lean` passed Lean 4.36.0 with warnings as errors and only propext/Quot.sound. The proof was edited by the maintainer, not an autonomous model success. No model fine-tuning was performed.
