@@ -19,6 +19,16 @@ This community fork preserves the original AnTT research and complements it with
 
 We welcome original offline documentation, model-level assurance, and reproducibility reports using fictional fixtures and rights-cleared sources. Pin source and tool versions, record exact evidence and limitations, and disclose AI assistance. Ask the Crust maintainers for scope and activation before beginning funded work; only one active slot per contributor. Do not submit live challenge analysis, deployed-program vulnerability details or exploit reproductions in public research threads. Existing proof results are scoped to their stated models and do not establish a production audit or deployed-bytecode equivalence.
 
+## Oracle and local market qualification update (2026-12-29)
+
+Our independent Crust oracle track now records an owner-run Linux ARM64 Agave 4.5.2 localnet market simulation: SOL/USD target 59.615628 to 59.493092, 50,827 CU, freshness slot 1 to 2, and no persistent state change. The uploaded original archive, three artifact hashes, genesis ID and embedded exact wrapper ELF have been independently checked offline. The second local fixture has rebased timestamps; this is not a live authenticated provider update or production deployment.
+
+- [M14 owner ARM64 receipt and verifier (draft #1195)](https://github.com/Solizardking/Crust/pull/1195)
+- [M15 evidence reconciliation (draft #1196)](https://github.com/Solizardking/Crust/pull/1196): 61 files, 25 claims, five passing manifest tests.
+- [Road to Persistent Markets research wave (#1197)](https://github.com/Solizardking/Crust/issues/1197): six scoped research slots; [ledger registration #1204](https://github.com/Solizardking/Crust/pull/1204) pending owner merge. Existing terms on canonical ledger.
+
+Next: persistent local fixture state with clean restart, independent replay, actual receiver authentication and version-pinned wrapper compatibility, test-only lifecycle review and controlled Devnet qualification. Mainnet and live market readiness remain NO-GO. These experiments do not change the AnTT proofs or extend their assurance claims.
+
 ## What is here (slice 1)
 
 * **Executable functional models, ABI-compatible** (exact byte offsets, magics, instruction tags
