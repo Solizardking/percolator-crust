@@ -1,0 +1,5 @@
+// Fictional educational counter, no assets or live effects.
+fn remaining(cap: u64, used: u64) -> u64 {
+    assert(used <= cap);
+    cap - used
+}

@@ -1,0 +1,1 @@
+{"id":"PDD-COUNTER-01","domain":"used <= cap","result":"cap - used","upper_bound":"cap","type":"u64","scope":"fictional-counter"}

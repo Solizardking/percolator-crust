@@ -1,0 +1,8 @@
+{
+  "generated_statement": "GeneratedPromise",
+  "native_source": "remaining.crust",
+  "promise_id": "PDD-COUNTER-01",
+  "promise_sha256": "f34696978e9f4475376c4cdcbbcb63640624070442ed3087cc004712254805d8",
+  "scope": "checked subtraction lowering, positive domain; assertion lowered to same checked arithmetic on valid inputs only for this replay",
+  "source_sha256": "60e6742faabe5c747fcca558a8b076f389e17ecb412e5edde5bf7f2b1d68f6a9"
+}
