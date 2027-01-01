@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+// Fictional inventory allocations, not Percolator or a financial protocol.
+program unit_allocation;
+account Inventory {
+    capacity: u64,
+    allocated: u64,
+    always allocated <= capacity;
+}
+instruction allocate(inventory: mut Inventory, units: u64) {
+    require inventory.allocated <= inventory.capacity;
+    require units > 0;
+    require units <= inventory.capacity - inventory.allocated;
+    inventory.allocated = inventory.allocated + units;
+    ensure inventory.allocated == old(inventory.allocated) + units;
+    ensure inventory.capacity == old(inventory.capacity);
+}
+instruction release(inventory: mut Inventory, units: u64) {
+    require inventory.allocated <= inventory.capacity;
+    require units > 0;
+    require units <= inventory.allocated;
+    inventory.allocated = inventory.allocated - units;
+    ensure inventory.allocated == old(inventory.allocated) - units;
+    ensure inventory.capacity == old(inventory.capacity);
+}

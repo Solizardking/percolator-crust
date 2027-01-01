@@ -1,0 +1,40 @@
+{
+  "actual_cu": {
+    "detail": "runtime-receipt.json",
+    "engine": "LiteSVM bundled in solders 0.29.0 (embedded crate litesvm 0.15.2; see runtime-receipt.json note on the 0.18.4 pin)",
+    "optimized": {
+      "allocate": 40,
+      "release": 49
+    },
+    "plain": {
+      "allocate": 46,
+      "release": 54
+    }
+  },
+  "builds": {
+    "optimized": {
+      "elf_bytes": 920,
+      "elf_sha256": "ae703e313f507e341abbbf1da9fa661daaed7bfcd8ffc2aabde34b9233e43d51",
+      "instructions": 96,
+      "static_max": 49,
+      "static_max_kind": "static",
+      "static_min": 6
+    },
+    "plain": {
+      "elf_bytes": 1008,
+      "elf_sha256": "d35057504cbe4b060bb1000e7663286961347298e9f81d4e7e1f88b4c3625672",
+      "instructions": 107,
+      "static_max": 54,
+      "static_max_kind": "static",
+      "static_min": 6
+    }
+  },
+  "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+  "proof": "z3 model-level check of units.crust properties: 13/13 hold (z3_model_check.py; source-semantics encoding, not a proof about the compiled bytes)",
+  "rootbit_comparable": false,
+  "runtime_receipt": "runtime-receipt.json",
+  "runtime_replay": "litesvm: 22 cases per build (20 semantic + 2 negative controls), 0 mismatches vs an independent integer oracle; failures leave state untouched",
+  "schema": "crust/neutral-allocation-static/v1",
+  "scope": "fictional inventory; compile-only static inspection",
+  "source_sha256": "20726577fb0a5cf9f1d6f71d52d4edcabb59667d9ef924fda727ff4266e2d5d7"
+}
